@@ -964,8 +964,7 @@
       <div id="regSec" class="portal-access-section" style="display:none;">
         <div class="sub-tabs">
           <button class="sub-tab-btn active" id="btnSubRecover" onclick="switchSubRegTab('recoverPinSec')">&#128273; Reset PIN</button>
-          <button class="sub-tab-btn" id="btnSubStudentReg" onclick="switchSubRegTab('studentRegSec')">&#128104;&#8205;&#127891; Student Registration</button>
-          <button class="sub-tab-btn" id="btnSubTeacherReg" onclick="switchSubRegTab('teacherRegSec')">&#128104;&#8205;&#127979; Faculty Registration</button>
+          <button class="sub-tab-btn" id="btnSubReg" onclick="switchSubRegTab(document.getElementById('regTypeSelect').value)">&#128221; Registration</button>
         </div>
 
         <!-- RESET PIN + TRACK ID (one tab, two cards) -->
@@ -996,6 +995,15 @@
             <button class="btn-submit" style="background:#d97706;" onclick="executeTrackRegistration(this)">&#128270; Check Status</button>
             <div id="trackRegResultBox" style="margin-top:16px;"></div>
           </div>
+        </div>
+
+        <div id="regTypeBox" class="form-group" style="display:none;">
+          <label for="regTypeSelect">Who is registering? *</label>
+          <select id="regTypeSelect" onchange="switchSubRegTab(this.value)">
+            <option value="">- Choose Student or Faculty -</option>
+            <option value="studentRegSec">Student Registration</option>
+            <option value="teacherRegSec">Faculty Registration</option>
+          </select>
         </div>
 
         <!-- STUDENT REGISTRATION -->
@@ -5036,16 +5044,18 @@
   }
 
   function switchSubRegTab(subId) {
+    var isReg = subId !== 'recoverPinSec';
     document.querySelectorAll('.sub-reg-section').forEach(sec => sec.style.display = 'none');
-    var el = document.getElementById(subId);
+    var el = subId && document.getElementById(subId);
     if (el) el.style.display = 'block';
-
+    var box = document.getElementById('regTypeBox');
+    if (box) box.style.display = isReg ? 'block' : 'none';
+    var sel = document.getElementById('regTypeSelect');
+    if (sel && isReg) sel.value = subId;
     var recover = document.getElementById('btnSubRecover');
-    var st = document.getElementById('btnSubStudentReg');
-    var tch = document.getElementById('btnSubTeacherReg');
-    if (recover) recover.classList.toggle('active', subId === 'recoverPinSec');
-    if (st) st.classList.toggle('active', subId === 'studentRegSec');
-    if (tch) tch.classList.toggle('active', subId === 'teacherRegSec');
+    var reg = document.getElementById('btnSubReg');
+    if (recover) recover.classList.toggle('active', !isReg);
+    if (reg) reg.classList.toggle('active', isReg);
   }
 
   function executeTrackRegistration(btn) {
@@ -15578,8 +15588,11 @@ function admitMineLoad_() {
     var h = '<div class="pf-card" style="border-left:4px solid #1f3864;"><h5 style="margin:0 0 8px;">&#127915; My admit card</h5>';
     _acMine.forEach(function (x, i) {
       h += '<div style="margin-bottom:14px;"><div style="font-weight:700;margin-bottom:4px;">' + acEsc_(x.title) + ' <span class="ac-badge ' + (x.eligible ? 'ac-ok' : 'ac-no') + '">' + (x.eligible ? (x.openedByEC ? 'Opened by Exam Controller' : 'Ready') : 'Not available') + '</span></div>';
+      h += '<button type="button" class="btn-submit" style="width:auto;padding:8px 18px;margin:4px 0 8px;' +
+        (x.eligible ? '' : 'background:#94a3b8;cursor:not-allowed;') + '"' +
+        (x.eligible ? ' onclick="admitMinePreview_(' + i + ',this)">&#128065; Preview' : ' disabled>&#128274; Preview blocked') + '</button>';
       if (x.eligible) {
-        h += '<div id="acMine' + i + '" style="overflow-x:auto;">' + acCardHtml_(x.card, x.meta) + '</div><div style="text-align:center;"><button type="button" class="btn-submit" style="width:auto;padding:8px 18px;" onclick="admitMinePrint_(' + i + ')">&#128424; Print / Save as PDF</button></div>';
+        h += '<div id="acMine' + i + '"></div>';
       } else {
         h += '<div style="font-size:13px;color:#991b1b;margin-bottom:6px;">' + acEsc_(x.reason) + '</div>';
         if (x.access && x.access.status === 'PENDING') h += '<div class="info-badge" style="display:block;">Your application is waiting for the Exam Controller.<br>' + acEsc_(x.access.reason) + '</div>';
@@ -15594,7 +15607,65 @@ function admitMineLoad_() {
     box.innerHTML = h + '</div>';
   }).catch(function () { box.innerHTML = ''; });
 }
-function admitMinePrint_(i) { var x = _acMine[i]; if (x && x.card) acPrint_([acCardHtml_(x.card, x.meta, true)], 1); }
+// draw the card in a hidden 800px frame: phone width and blog theme CSS cannot squeeze it
+function acCanvas_(x) {
+  var f = document.createElement('iframe');
+  f.style.cssText = 'position:fixed;left:-10000px;top:0;width:800px;height:1200px;border:0;';
+  document.body.appendChild(f);
+  var css = '';
+  Array.prototype.forEach.call(document.styleSheets, function (sh) {
+    try {
+      Array.prototype.forEach.call(sh.cssRules, function (r) {
+        if (r.type === 1 && r.cssText.indexOf('.ac-') > -1) css += r.cssText;
+      });
+    } catch (e) {}
+  });
+  var links = Array.prototype.map.call(document.querySelectorAll('link[href*="fonts.googleapis"]'), function (l) { return l.outerHTML; }).join('');
+  var d = f.contentDocument;
+  d.open();
+  d.write('<!DOCTYPE html><html><head>' + links + '<style>' + css + 'body{margin:0;background:#fff;}.ac-card{width:760px !important;margin:0 !important;}</style></head><body>' + acCardHtml_(x.card, x.meta, true) + '</body></html>');
+  d.close();
+  var done = function () { f.remove(); acBlobFree_(); };
+  var wait = Array.prototype.map.call(d.images, function (im) {
+    return im.complete ? Promise.resolve() : new Promise(function (ok) { im.onload = ok; im.addEventListener('error', ok); });
+  });
+  if (d.fonts) wait.push(d.fonts.ready);
+  var timeout = new Promise(function (ok) { setTimeout(ok, 8000); });
+  return Promise.race([Promise.all(wait), timeout])
+    .then(ensureHtml2Canvas_)
+    .then(function (h2c) { return h2c(d.querySelector('.ac-card'), { scale: 2, useCORS: true, backgroundColor: '#ffffff', windowWidth: 800 }); })
+    .then(function (c) { done(); return c; }, function (e) { done(); throw e; });
+}
+
+function admitMinePreview_(i, btn) {
+  var x = _acMine[i], box = document.getElementById('acMine' + i);
+  if (!x || !x.eligible || !box) return;
+  if (box.innerHTML) { box.innerHTML = ''; btn.innerHTML = '&#128065; Preview'; return; }
+  btn.disabled = true; btn.innerHTML = 'Loading ...';
+  acCanvas_(x).then(function (c) {
+    x.canvas = c;
+    box.innerHTML = '<img alt="Admit card preview" style="display:block;width:100%;max-width:760px;height:auto;margin:0 auto 8px;" src="' + c.toDataURL('image/png') + '">' +
+      '<div style="text-align:center;"><button type="button" class="btn-submit" style="width:auto;padding:8px 18px;" onclick="admitMineDownload_(' + i + ',this)">&#11015;&#65039; Download PDF</button></div>';
+    btn.disabled = false; btn.innerHTML = '&#10006; Close preview';
+  }).catch(function () {
+    btn.disabled = false; btn.innerHTML = '&#128065; Preview';
+    alert('Could not load the preview. Check your internet and try again.');
+  });
+}
+
+// always one A4 page
+function admitMineDownload_(i, btn) {
+  var x = _acMine[i]; if (!x || !x.canvas) return;
+  btn.disabled = true;
+  ensureJsPdf_().then(function (JsPDF) {
+    var c = x.canvas, w = 194, h = w * c.height / c.width;
+    if (h > 281) { h = 281; w = h * c.width / c.height; }
+    var doc = new JsPDF({ unit: 'mm', format: 'a4' });
+    doc.addImage(c.toDataURL('image/jpeg', 0.95), 'JPEG', (210 - w) / 2, 8, w, h);
+    doc.save('Admit-Card-' + (x.card.roll || 'student') + '.pdf');
+    btn.disabled = false;
+  }).catch(function () { btn.disabled = false; alert('Download failed. Please try again in Chrome.'); });
+}
 /* ===== v17: Testimonial / Course Complete Certificate ===== */
 var _docInfo = { types: [] };
 // steps shown after a document is chosen
@@ -15973,7 +16044,7 @@ function admitMineApply_(i, btn) {
   var dash=$('dashboardWrapper'), tabs=$('userDashTabsNav');
   function logged(){return dash.style.display!=='none'}
   function open(fn){ if(document.body.classList.contains('app-home')) history.pushState({app:1},''); document.body.classList.remove('app-home'); fn(); window.scrollTo(0,0); }
-  function main(t,sub,reg){ return function(){ switchMainTab(t); if(sub) switchPortalAccessSub(sub); if(reg) switchSubRegTab(reg); }; }
+  function main(t,sub,reg){ return function(){ switchMainTab(t); if(sub) switchPortalAccessSub(sub); if(reg!==undefined) switchSubRegTab(reg); }; }
   var login=main('portalAccessTab','loginSec');
   function btn(icon,label,fn){ acts.push(fn); return '<button type="button" data-a="'+(acts.length-1)+'"><i>'+icon+'</i>'+label+'</button>'; }
   function grid(title,list){ return '<div class="ap-h">'+title+'</div><div class="ap-grid">'+list.map(function(x){return btn(x[0],x[1],x[2]||login)}).join('')+'</div>'; }
@@ -15988,11 +16059,11 @@ function admitMineApply_(i, btn) {
       var o=own(); h+=grid('My menu',o);
       nav=[['🏠','Home',null]].concat(o.slice(0,3),[['🔒','Logout',function(){executeLogout()}]]);
     } else {
-      h+='<div class="ap-row">'+btn('','Login',login)+btn('','Registration',main('portalAccessTab','regSec','studentRegSec'))+'</div>';
+      h+='<div class="ap-row">'+btn('','Login',login)+btn('','Registration',main('portalAccessTab','regSec',''))+'</div>';
       h+=grid('Student features',[['👤','Profile'],['📊','Results'],['💳','Fees &amp; Payment'],['🎫','Admit Card'],['📅','Routine'],['🏨','Hostel'],['🎯','Goals'],['🎟️','Support Ticket'],['📋','Attendance']]);
       h+=grid('Teacher &amp; Admin features',[['📝','Mid &amp; Final Marks'],['🗓️','Exam &amp; Seat Plan'],['✅','Attendance Entry'],['💰','Accounts'],['👥','Student &amp; Staff'],['📢','Notice &amp; Ticket']]);
-      h+=grid('Without login',[['🎓','Student Reg',main('portalAccessTab','regSec','studentRegSec')],['👨‍🏫','Faculty Reg',main('portalAccessTab','regSec','teacherRegSec')],['🔑','Forgot PIN',main('portalAccessTab','regSec','recoverPinSec')],['📜','Certificate',main('publicDocTab')],['📢','Notices',main('publicNoticeTab')]]);
-      nav=[['🏠','Home',null],['🔐','Login',login],['📝','Register',main('portalAccessTab','regSec','studentRegSec')],['📢','Notices',main('publicNoticeTab')]];
+      h+=grid('Without login',[['📝','Registration',main('portalAccessTab','regSec','')],['🔑','Forgot PIN',main('portalAccessTab','regSec','recoverPinSec')],['📜','Certificate',main('publicDocTab')],['📢','Notices',main('publicNoticeTab')]]);
+      nav=[['🏠','Home',null],['🔐','Login',login],['📝','Register',main('portalAccessTab','regSec','')],['📢','Notices',main('publicNoticeTab')]];
     }
     h+='<div class="ap-foot">Developed &amp; Maintained with &#10084;&#65039; by<br><a href="https://web.facebook.com/nahid.sultan.nsj/" target="_blank" rel="noopener">Nahid Sultan</a><small>Head of Department (Tech/Mechanical), PPI</small><a href="https://diplomakjano.blogspot.com/" target="_blank" rel="noopener">Diplomakjano</a></div>';
     home.innerHTML=h;
@@ -16021,16 +16092,16 @@ function admitMineApply_(i, btn) {
  .portal-card{box-shadow:none!important;border:0!important;background:transparent!important;padding:0!important;margin:0!important}
  .portal-header,#publicNavTabs,#userDashTabsNav{display:none!important}
  #dashboardWrapper{margin-top:8px!important}
- .portal-card .slip-container,.portal-card .pf-card{border-radius:16px!important;border:0!important;box-shadow:0 1px 6px rgba(15,23,42,.09)!important;padding:14px!important;margin-bottom:10px}
- .portal-card .pf-header{border-radius:16px}
- .portal-card input:not([type=checkbox]):not([type=radio]),.portal-card select,.portal-card textarea{min-height:46px;border-radius:12px!important;font-size:16px!important}
- .portal-card .btn-submit{width:100%;min-height:48px;border-radius:14px!important;font-size:15px}
- .portal-card .btn-sm{border-radius:10px!important;min-height:38px}
- .portal-card .sub-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px;background:none!important;border:0!important;padding:4px 0!important}
- .portal-card .sub-tabs .sub-tab-btn{flex:0 0 auto;border-radius:999px!important;padding:9px 16px;white-space:nowrap}
+ :is(.portal-card,#dashboardWrapper) .slip-container,:is(.portal-card,#dashboardWrapper) .pf-card{border-radius:16px!important;border:0!important;box-shadow:0 1px 6px rgba(15,23,42,.09)!important;padding:14px!important;margin-bottom:10px}
+ :is(.portal-card,#dashboardWrapper) .pf-header{border-radius:16px}
+ :is(.portal-card,#dashboardWrapper) input:not([type=checkbox]):not([type=radio]),:is(.portal-card,#dashboardWrapper) select,:is(.portal-card,#dashboardWrapper) textarea{min-height:46px;border-radius:12px!important;font-size:16px!important}
+ :is(.portal-card,#dashboardWrapper) .btn-submit{width:100%;min-height:48px;border-radius:14px!important;font-size:15px}
+ :is(.portal-card,#dashboardWrapper) .btn-sm{border-radius:10px!important;min-height:38px}
+ :is(.portal-card,#dashboardWrapper) .sub-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px;background:none!important;border:0!important;padding:4px 0!important}
+ :is(.portal-card,#dashboardWrapper) .sub-tabs .sub-tab-btn{flex:0 0 auto;border-radius:999px!important;padding:9px 16px;white-space:nowrap}
  #dashboardWrapper div:has(>.staff-perm-btn),#dashboardWrapper div:has(>.staff-cat-btn){display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;overflow:visible}
  #dashboardWrapper .staff-perm-btn,#dashboardWrapper .staff-cat-btn{width:100%;margin:0;white-space:normal!important;border-radius:14px!important;min-height:58px;padding:6px!important;font-size:12px}
- .portal-card table{display:block;max-width:100%;overflow-x:auto}
+ :is(.portal-card,#dashboardWrapper) table{display:block;max-width:100%;overflow-x:auto}
 }
 </style>
 <script>
@@ -16043,48 +16114,62 @@ function admitMineApply_(i, btn) {
   top.querySelector('button').addEventListener('click',function(){ document.body.classList.add('app-home'); });
 })();
 </script>
-<!-- ROLE SCREENS v1: admin group > tool > full page -->
+<!-- DRILL-DOWN SCREENS v2: every sub-tab bar becomes its own menu screen -->
 <div id="appSub"></div>
 <style>
 #appSub{display:none}
 @media screen and (max-width:820px),screen and (display-mode:standalone){
+ html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+ button{user-select:none;-webkit-user-select:none}
  body.app-sub #appSub{display:block;position:fixed;inset:52px 0 62px 0;z-index:34;overflow-y:auto;background:#f1f5f9;padding:4px 14px 20px;font-family:system-ui,sans-serif;color:#0f172a}
  #appSub .ap-grid{grid-template-columns:repeat(2,1fr)}
- #systemStatusBar,.portal-footer-credit,#portalAccessTab>.sub-tabs:first-child,#dashboardWrapper .app-hide,body.app-tool #staffManageModule h4,body.app-tool #staffManageModule .slip-container>p,
- body.app-tool #staffManageModule div:has(>.staff-cat-btn),body.app-tool #staffManageModule div:has(>.staff-perm-btn){display:none!important}
+ #systemStatusBar,.portal-footer-credit,#portalAccessTab>.sub-tabs:first-child,#dashboardWrapper .app-hide,
+ #dashboardWrapper .app-used,body.app-tool #staffManageModule h4,body.app-tool #staffManageModule .slip-container>p{display:none!important}
 }
 </style>
 <script>
 (function(){
-  var $=function(i){return document.getElementById(i)}, sub=$('appSub'), body=document.body, admin=$('staffManageModule'), wrap=$('dashboardWrapper'), title=$('appTop').querySelector('b');
-  var level=0, list=[];
+  var $=function(i){return document.getElementById(i)}, body=document.body, sub=$('appSub'), wrap=$('dashboardWrapper'), top=$('appTop'), title=top.querySelector('b');
+  var path=[], rootName='';
   var out=wrap.querySelector('[onclick*="executeLogout"]'), head=out; while(head && head.parentNode!==wrap) head=head.parentNode;
   if(head && head!==wrap) head.classList.add('app-hide');
-  function shown(sel,root){ return Array.prototype.filter.call((root||admin).querySelectorAll(sel),function(b){
-    for(var e=b;e&&e!==admin;e=e.parentNode) if(e.style.display==='none') return false; return true; }); }
-  function screen(name,btns,go){
-    list=btns; sub.innerHTML='<div class="ap-h">'+name+'</div><div class="ap-grid"></div>';
-    btns.forEach(function(b,n){ var t=document.createElement('button'), i=document.createElement('i'), s=b.textContent.trim(), m=s.match(/^([^A-Za-z]+)(.*)$/);
-      i.textContent=m?m[1].trim():'📄'; t.type='button'; t.appendChild(i); t.appendChild(document.createTextNode(m?m[2]:s));
-      t.onclick=function(){ go(list[n]); }; sub.lastChild.appendChild(t); });
+  function visible(e){ return e.getClientRects().length>0; }
+  function buttons(bar){ return Array.prototype.filter.call(bar.querySelectorAll('button'),visible); }
+  function clean(t){ return t.trim().replace(/\s+/g,' '); }
+  function reset(){ path=[]; body.classList.remove('app-sub','app-tool'); Array.prototype.forEach.call(wrap.querySelectorAll('.app-used'),function(e){e.classList.remove('app-used')}); }
+  function nextBar(){
+    var last=path.length?path[path.length-1].bar:null;
+    return Array.prototype.filter.call(wrap.querySelectorAll('.sub-tabs'),function(b){
+      return !b.classList.contains('app-used') && visible(b) && buttons(b).length && (!last || last.compareDocumentPosition(b)&4); })[0];
+  }
+  var ICONS=[[/attend/i,'✅'],[/mark|mid|final|cgpa/i,'📝'],[/result|report|summary/i,'📊'],[/pay|receipt|fee|due|salary|ledger|account|fill|waiver/i,'💳'],[/certif/i,'📜'],[/notice/i,'📢'],[/exam|seat|admit/i,'🗓️'],[/routine|class/i,'📅'],[/hostel/i,'🏨'],[/ticket|applic|request/i,'🎟️'],[/student|staff|teacher|profile|people/i,'👤'],[/goal|focus|plan/i,'🎯'],[/setting|system|role/i,'⚙️']];
+  function icon(s){ var f=ICONS.filter(function(x){return x[0].test(s)})[0]; return f?f[1]:'📄'; }
+  function menu(name,bar){
+    sub.innerHTML='<div class="ap-h"></div><div class="ap-grid"></div>'; sub.firstChild.textContent=name;
+    buttons(bar).forEach(function(b){
+      var t=document.createElement('button'), i=document.createElement('i'), s=clean(b.textContent), m=s.match(/^([^A-Za-z0-9\u0980-\u09FF]+)(.*)$/);
+      t.type='button'; i.textContent=m?m[1].trim():icon(s); t.appendChild(i); t.appendChild(document.createTextNode(m?m[2]:s));
+      t.onclick=function(){ choose(bar,b,m?m[2]:s,name); }; sub.lastChild.appendChild(t); });
     body.classList.remove('app-home','app-tool'); body.classList.add('app-sub'); title.textContent=name; sub.scrollTop=0;
   }
-  function close(){ body.classList.remove('app-sub','app-tool'); level=0; }
-  function groups(){ level=1; screen('Administration',shown('.staff-cat-btn'),tools); }
-  var group=null;
-  function tools(cat){ group=cat; cat.click(); level=2;
-    screen(cat.textContent.replace(/^[^A-Za-z]+/,''), shown('.staff-perm-btn',$(cat.dataset.cat)), tool); }
-  function tool(b){ b.click(); level=3; body.classList.remove('app-sub'); body.classList.add('app-tool'); title.textContent=b.textContent.trim(); window.scrollTo(0,0); }
+  function choose(bar,b,label,name){ b.click(); path.push({bar:bar,name:name,label:label}); bar.classList.add('app-used'); show(label); }
+  function show(name){
+    var bar=nextBar();
+    if(bar){ var list=buttons(bar); if(list.length===1){ list[0].click(); bar.classList.add('app-used'); return show(name); } return menu(name,bar); }
+    body.classList.remove('app-sub','app-home'); body.classList.add('app-tool'); title.textContent=name; window.scrollTo(0,0);
+  }
+  function back(){
+    var p=path.pop();
+    if(p){ p.bar.classList.remove('app-used'); menu(p.name,p.bar); }
+    else { reset(); body.classList.add('app-home'); }
+  }
   [$('appHome'),$('appBar')].forEach(function(el){ el.addEventListener('click',function(e){
-    if(!e.target.closest('button')) return; close();
-    setTimeout(function(){ if(wrap.style.display!=='none' && !body.classList.contains('app-home') && admin.style.display!=='none' && shown('.staff-cat-btn').length) groups(); },0);
+    var b=e.target.closest('button'); if(!b) return; var c=b.cloneNode(true), i=c.querySelector('i'); if(i) i.remove(); rootName=c.textContent.trim(); reset();
+    setTimeout(function(){ if(wrap.style.display!=='none' && !body.classList.contains('app-home')) show(rootName); },0);
   }); });
-  $('appTop').querySelector('button').addEventListener('click',function(e){
-    e.stopImmediatePropagation();
-    if(level===3) tools(group); else if(level===2) groups(); else { close(); body.classList.add('app-home'); }
-  },true);
-  window.addEventListener('popstate',close);
-  new MutationObserver(close).observe(wrap,{attributes:true,attributeFilter:['style']});
+  top.querySelector('button').addEventListener('click',function(e){ e.stopImmediatePropagation(); back(); },true);
+  window.addEventListener('popstate',function(e){ e.stopImmediatePropagation(); if(body.classList.contains('app-home')) return; back(); if(!body.classList.contains('app-home')) history.pushState({app:1},''); },true);
+  new MutationObserver(reset).observe(wrap,{attributes:true,attributeFilter:['style']});
 })();
 </script>
 <script>
