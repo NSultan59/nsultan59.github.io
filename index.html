@@ -216,6 +216,166 @@
       border-color: var(--primary-color);
     }
 
+    /* Fewer top tabs: Study / Teaching hubs use a second row of pills */
+    .hub-bar {
+      display: none;
+      gap: 8px;
+      margin: 0 0 14px 0;
+      padding: 8px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .hub-bar.show { display: flex; }
+    .hub-bar .hub-label {
+      font-size: 12px; font-weight: 700; color: #4338ca; margin-right: 4px; white-space: nowrap;
+    }
+    .hub-pill {
+      padding: 7px 12px; border-radius: 999px; border: 1px solid #c7d2fe;
+      background: #fff; color: #3730a3; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .hub-pill.active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+    body.dark-mode .hub-bar { background: #1e1b4b; border-color: #4338ca; }
+    body.dark-mode .hub-bar .hub-label { color: #c7d2fe; }
+    body.dark-mode .hub-pill { background: #312e81; color: #e0e7ff; border-color: #4338ca; }
+    body.dark-mode .hub-pill.active { background: #6366f1; color: #fff; }
+
+    /* Fees: one-open accordion (no sub-tabs) */
+    .fee-acc {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      margin: 0 0 10px 0;
+      background: #fff;
+      overflow: hidden;
+    }
+    .fee-acc-h {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      padding: 12px 14px;
+      border: none;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      font-family: inherit;
+    }
+    .fee-acc-h:hover { background: #f1f5f9; }
+    .fee-acc.open .fee-acc-h {
+      background: #ecfdf5;
+      color: #065f46;
+      border-bottom: 1px solid #a7f3d0;
+    }
+    .fee-acc-h .chev {
+      flex: none;
+      font-size: 12px;
+      color: #64748b;
+      transition: transform .15s;
+    }
+    .fee-acc.open .fee-acc-h .chev { transform: rotate(90deg); color: #059669; }
+    .fee-acc-b { display: none; padding: 12px 14px 14px; }
+    .fee-acc.open .fee-acc-b { display: block; }
+    body.dark-mode .fee-acc { background: #1e293b; border-color: #334155; }
+    body.dark-mode .fee-acc-h { background: #0f172a; color: #e2e8f0; }
+    body.dark-mode .fee-acc.open .fee-acc-h { background: #064e3b; color: #a7f3d0; border-bottom-color: #065f46; }
+
+    /* Shared sticky section menu (Fees / Results / Campus) */
+    .sec-top-switch, .fee-top-switch {
+      position: sticky;
+      top: 0;
+      z-index: 6;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px 0;
+      padding: 10px 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      box-shadow: 0 1px 0 rgba(15,23,42,0.04);
+    }
+    .sec-top-switch label, .fee-top-switch label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e40af;
+      margin: 0;
+      white-space: nowrap;
+    }
+    .sec-top-switch select, .fee-top-switch select {
+      flex: 1;
+      min-width: 200px;
+      max-width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      background: #fff;
+      color: #0f172a;
+      font-family: inherit;
+    }
+    #accountsLedgerModule .fee-top-switch { background: #ecfdf5; border-color: #a7f3d0; }
+    #accountsLedgerModule .fee-top-switch label { color: #065f46; }
+    #accountsLedgerModule .fee-top-switch select { border-color: #6ee7b7; }
+    #studentResultsModule .sec-top-switch { background: #f5f3ff; border-color: #ddd6fe; }
+    #studentResultsModule .sec-top-switch label { color: #5b21b6; }
+    #studentResultsModule .sec-top-switch select { border-color: #c4b5fd; }
+    #campusInfoModule .sec-top-switch { background: #ecfeff; border-color: #a5f3fc; }
+    #campusInfoModule .sec-top-switch label { color: #155e75; }
+    #campusInfoModule .sec-top-switch select { border-color: #67e8f9; }
+    body.dark-mode .sec-top-switch, body.dark-mode .fee-top-switch { background: #1e293b; border-color: #334155; }
+    body.dark-mode .sec-top-switch label, body.dark-mode .fee-top-switch label { color: #93c5fd; }
+    body.dark-mode .sec-top-switch select, body.dark-mode .fee-top-switch select { background: #0f172a; color: #e2e8f0; border-color: #475569; }
+
+    /* Fees: section menu stays at the top (no hunting in the scroll) */
+    .fee-top-switch {
+      position: sticky;
+      top: 0;
+      z-index: 6;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px 0;
+      padding: 10px 12px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      box-shadow: 0 1px 0 rgba(15,23,42,0.04);
+    }
+    .fee-top-switch label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #065f46;
+      margin: 0;
+      white-space: nowrap;
+    }
+    .fee-top-switch select {
+      flex: 1;
+      min-width: 200px;
+      max-width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #6ee7b7;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      background: #fff;
+      color: #0f172a;
+      font-family: inherit;
+    }
+    body.dark-mode .fee-top-switch { background: #064e3b; border-color: #065f46; }
+    body.dark-mode .fee-top-switch label { color: #a7f3d0; }
+    body.dark-mode .fee-top-switch select { background: #1e293b; color: #e2e8f0; border-color: #047857; }
+    .fee-panel { margin-top: 4px; }
+
+
     .slip-container {
       padding: 20px;
       background: #ffffff;
@@ -1346,6 +1506,7 @@
     </div>
 
     <div class="dash-tabs" id="userDashTabsNav"></div>
+    <div class="hub-bar" id="dashHubBar" aria-label="Section shortcuts"></div>
 
     <!-- STUDENT MODULE 1: PROFILE -->
     <div id="studentProfileModule" class="dash-module" style="display:none;">
@@ -1545,11 +1706,17 @@
         <p style="font-size:13px;color:#64748b;margin:0 0 14px 0;">Published mid &amp; final results, what to improve, and helpful links.</p>
         <div id="resultStatusBanner" style="display:none;background:#fefce8;border:1px solid #fde68a;border-radius:10px;padding:12px 14px;margin:0 0 14px 0;font-size:13px;color:#854d0e;line-height:1.5;"></div>
         <div id="studentResultSummary" style="margin-bottom:16px;"></div>
-        <div class="sub-tabs">
-          <button class="sub-tab-btn active" id="btnMidResult" onclick="switchResultTab('midResultSub')">Midterm</button>
-          <button class="sub-tab-btn" id="btnFinalResult" onclick="switchResultTab('finalResultSub')">Final &amp; CGPA</button>
-          <button class="sub-tab-btn" id="btnResultHelp" onclick="switchResultTab('resultHelpSub')">Focus &amp; resources</button>
+        <div class="sec-top-switch">
+          <label for="resultSectionSelect">Section</label>
+          <select id="resultSectionSelect" onchange="switchResultTab(this.value)">
+            <option value="midResultSub">Midterm</option>
+            <option value="finalResultSub">Final &amp; CGPA</option>
+            <option value="resultHelpSub">Focus &amp; resources</option>
+          </select>
         </div>
+        <button type="button" id="btnMidResult" style="display:none"></button>
+        <button type="button" id="btnFinalResult" style="display:none"></button>
+        <button type="button" id="btnResultHelp" style="display:none"></button>
         <div id="midResultSub"><div id="midResultContainer">Loading midterm records...</div></div>
         <div id="finalResultSub" style="display:none;"><div id="finalResultContainer">Loading final exam records...</div></div>
         <div id="resultHelpSub" style="display:none;"><div id="resultHelpContainer">Loading suggestions...</div></div>
@@ -1559,20 +1726,30 @@
     <!-- ACCOUNTS & LEDGER GROUP MODULE -->
     <div id="accountsLedgerModule" class="dash-module" style="display:none;">
       <div class="slip-container">
-        <h4>&#128179; Accounts, Fees & Digital Payment Proofs</h4>
-        <div class="sub-tabs">
-          <button class="sub-tab-btn active" id="btnAccFees" onclick="switchAccSubTab('feesSubTab')">Ledger & Statement</button>
-          <button class="sub-tab-btn" id="btnAccFormFill" onclick="switchAccSubTab('formFillupSubTab')">Form Fill-up</button>
-          <button class="sub-tab-btn" id="btnAccProof" onclick="switchAccSubTab('proofSubTab')">Submit Payment Proof</button>
+        <h4 style="margin-top:0;">&#128179; Fees</h4>
+        <p style="font-size:13px;color:#64748b;margin:0 0 10px 0;">Choose a section from the menu at the top — no need to scroll to find it.</p>
+
+        <div class="fee-top-switch" id="feeTopSwitch">
+          <label for="feeSectionSelect">Section</label>
+          <select id="feeSectionSelect" onchange="switchAccSubTab(this.value)">
+            <option value="feesSubTab">&#128202; Ledger &amp; statement</option>
+            <option value="formFillupSubTab">&#128196; Form fill-up</option>
+            <option value="proofSubTab">&#128241; Submit payment proof</option>
+          </select>
         </div>
-        
-        <div id="feesSubTab">
+
+        <!-- hidden legacy btn ids kept for any old callers -->
+        <button type="button" id="btnAccFees" style="display:none"></button>
+        <button type="button" id="btnAccFormFill" style="display:none"></button>
+        <button type="button" id="btnAccProof" style="display:none"></button>
+
+        <div id="feesSubTab" class="fee-panel">
           <div id="studentFeeLedgerContainer">Loading accounts ledger...</div>
           <div id="studentReceiptCard" style="display:none; margin-top:16px;"></div>
           <div id="docMyBox" style="margin-top:16px;"></div>
         </div>
 
-        <div id="formFillupSubTab" style="display:none;">
+        <div id="formFillupSubTab" class="fee-panel" style="display:none;">
           <div class="info-badge">Exam form fill-up bill for the current cycle. Mid fine can be reduced via HOD → Exam Controller application.</div>
           <div class="form-group" style="max-width:280px;">
             <label>Exam / cycle tag *</label>
@@ -1583,9 +1760,9 @@
           </div>
           <div id="stuFfBillBox"></div>
         </div>
-        
-        <!-- DIGITAL PAYMENT PROOF SUBMISSION TAB -->
-        <div id="proofSubTab" style="display:none;">
+
+        <!-- DIGITAL PAYMENT PROOF -->
+        <div id="proofSubTab" class="fee-panel" style="display:none;">
           
           <!-- INSTRUCTION & REFERENCE FORMAT GUIDE -->
           <div style="background:#e0f2fe; border:1px solid #bae6fd; padding:15px; border-radius:8px; margin-bottom:18px;">
@@ -1727,12 +1904,18 @@
     <div id="campusInfoModule" class="dash-module" style="display:none;">
       <div class="slip-container">
         <h4 style="margin-top:0;">&#127963;&#65039; Campus</h4>
-        <p style="font-size:13px;color:#64748b;margin:0 0 12px 0;">Notices, exam schedule, and hostel - all in one place.</p>
-        <div class="sub-tabs">
-          <button class="sub-tab-btn active" id="btnCampNotice" onclick="switchCampusSubTab('noticeSub')">Notices</button>
-          <button class="sub-tab-btn" id="btnCampRoutine" onclick="switchCampusSubTab('routineSub')">My exams</button>
-          <button class="sub-tab-btn" id="btnCampHostel" onclick="switchCampusSubTab('hostelSub')">Hostel</button>
+        <p style="font-size:13px;color:#64748b;margin:0 0 12px 0;">Notices, exam schedule, and hostel — pick a section from the menu at the top.</p>
+        <div class="sec-top-switch">
+          <label for="campusSectionSelect">Section</label>
+          <select id="campusSectionSelect" onchange="switchCampusSubTab(this.value)">
+            <option value="noticeSub">Notices</option>
+            <option value="routineSub">My exams</option>
+            <option value="hostelSub">Hostel</option>
+          </select>
         </div>
+        <button type="button" id="btnCampNotice" style="display:none"></button>
+        <button type="button" id="btnCampRoutine" style="display:none"></button>
+        <button type="button" id="btnCampHostel" style="display:none"></button>
 
         <div id="noticeSub">
           <div id="noticeCreateSec" style="display:none; margin-bottom:15px; padding:12px; background:#f0f9ff; border:1px solid #bae6fd; border-radius:6px;">
@@ -1789,24 +1972,21 @@
 
         <div id="goalReminderBanner"></div>
 
-        <div class="sub-tabs">
-          <button class="sub-tab-btn active" id="btnGoalSit" onclick="switchGoalTab('goalSitSub')">My situation</button>
-          <button class="sub-tab-btn" id="btnGoalSuggest" onclick="switchGoalTab('goalSuggestSub')">Suggested</button>
-          <button class="sub-tab-btn" id="btnGoalMine" onclick="switchGoalTab('goalMineSub')">My goals</button>
-          <button class="sub-tab-btn" id="btnGoalRes" onclick="switchGoalTab('goalResSub')">Resources</button>
-        </div>
-
+        <!-- Single page (no nested tabs): situation → suggested → my goals → resources -->
         <div id="goalSitSub">
+          <div class="qz-title" style="font-weight:700;margin:0 0 8px 0;">My situation</div>
           <div id="studentGoalInsightsBox"></div>
           <div id="goalSituationExtra" style="margin-top:12px;"></div>
         </div>
 
-        <div id="goalSuggestSub" style="display:none;">
+        <div id="goalSuggestSub" style="margin-top:16px;">
+          <div class="qz-title" style="font-weight:700;margin:0 0 8px 0;">Suggested goals</div>
           <p style="font-size:13px;color:#64748b;margin:0 0 10px 0;">One tap creates a goal from your latest results / attendance. You can edit later.</p>
           <div id="goalSuggestBox">Loading suggestions...</div>
         </div>
 
-        <div id="goalMineSub" style="display:none;">
+        <div id="goalMineSub" style="margin-top:16px;">
+          <div class="qz-title" style="font-weight:700;margin:0 0 8px 0;">My goals</div>
           <details style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:14px;background:#f8fafc;">
             <summary style="cursor:pointer;font-weight:600;font-size:13px;">&#10133; Set a custom goal</summary>
             <div class="admin-grid" style="margin-top:12px;">
@@ -1868,7 +2048,8 @@
           <div id="studentGoalsContainer">Loading goals...</div>
         </div>
 
-        <div id="goalResSub" style="display:none;">
+        <div id="goalResSub" style="margin-top:16px;">
+          <div style="font-weight:700;margin:0 0 8px 0;">Resources</div>
           <div id="studentResourcesContainer"></div>
         </div>
       </div>
@@ -4053,7 +4234,7 @@
   }, true);
 
   // After each Apps Script deploy, paste the new /exec Web App URL here.
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw1VdHLlKFJh54XnLOXeTfVMsRNd3rOuH-7fONVD2lWST1jryZUfFAS5wEBVk-h4HwjJw/exec";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyjguqxLsL4s83Qg7mf4Sz-1zA_nuD5rXsObrkauuAblCuFhtt5o55kfUDOzHJ3vjkR/exec";
 
   let sessionToken = localStorage.getItem('ppi_session_token') || '';
   let currentUser = null;
@@ -5246,30 +5427,26 @@
     nav.innerHTML = '';
 
     if (me.role === 'STUDENT') {
-      nav.innerHTML = `
-        <button class="dash-tab-btn active" id="dashTab_studentProfileModule" onclick="switchUserModule('studentProfileModule')">\ud83d\udc64 Profile</button>
-        <button class="dash-tab-btn" id="dashTab_studentResultsModule" onclick="switchUserModule('studentResultsModule')">\ud83d\udcca Results</button>
-        <button class="dash-tab-btn" id="dashTab_accountsLedgerModule" onclick="switchUserModule('accountsLedgerModule')">\ud83d\udcb3 Fees</button>
-        <button class="dash-tab-btn" id="dashTab_campusInfoModule" onclick="switchUserModule('campusInfoModule')">\ud83c\udfdb\ufe0f Campus</button>
-        <button class="dash-tab-btn" id="dashTab_studentGoalsModule" onclick="switchUserModule('studentGoalsModule')">\ud83c\udfaf Goals</button>
-      `;
+      // Fewer top tabs: Home | Study | Fees | Campus  (Results+Goals+Quiz under Study)
+      nav.innerHTML =
+        '<button class="dash-tab-btn active" id="dashTab_studentProfileModule" onclick="switchUserModule(\'studentProfileModule\')">\ud83d\udc64 Home</button>' +
+        '<button class="dash-tab-btn" id="dashTab_studyHub" onclick="openStudyHub()">\ud83d\udcda Study</button>' +
+        '<button class="dash-tab-btn" id="dashTab_accountsLedgerModule" onclick="switchUserModule(\'accountsLedgerModule\')">\ud83d\udcb3 Fees</button>' +
+        '<button class="dash-tab-btn" id="dashTab_campusInfoModule" onclick="switchUserModule(\'campusInfoModule\')">\ud83c\udfdb\ufe0f Campus</button>';
       populateStudentProfile(me.profile || {});
       switchUserModule('studentProfileModule');
       return;
     }
 
-    nav.innerHTML = `
-      <button class="dash-tab-btn active" id="dashTab_myProfileModule" onclick="switchUserModule('myProfileModule')">\ud83d\udc64 Profile</button>
-      <button class="dash-tab-btn" id="dashTab_campusInfoModule" onclick="switchUserModule('campusInfoModule')">\ud83c\udfdb\ufe0f Campus</button>
-    `;
-    if (me.role === 'TEACHER') {
-      nav.innerHTML += `<button class="dash-tab-btn" id="dashTab_myClassesModule" onclick="switchUserModule('myClassesModule')">\ud83d\udcda My Classes</button>`;
+    // Staff top tabs: Profile | Teaching | Campus | Workspace
+    nav.innerHTML =
+      '<button class="dash-tab-btn active" id="dashTab_myProfileModule" onclick="switchUserModule(\'myProfileModule\')">\ud83d\udc64 Profile</button>';
+    if (me.role === 'TEACHER' || (typeof hasPermission === 'function' && (hasPermission(me, 'ATTENDANCE_APPROVE') || hasPermission(me, 'QUIZ_MANAGE')))) {
+      nav.innerHTML += '<button class="dash-tab-btn" id="dashTab_teachHub" onclick="openTeachHub()">\ud83d\udcda Teaching</button>';
     }
-    if (me.role === 'TEACHER' || hasPermission(me, 'ATTENDANCE_APPROVE')) {
-      nav.innerHTML += `<button type="button" class="dash-tab-btn" id="dashTab_attdModule" onclick="switchUserModule('attdModule')">\ud83d\udccb Daily Attendance</button>`;
-    }
+    nav.innerHTML += '<button class="dash-tab-btn" id="dashTab_campusInfoModule" onclick="switchUserModule(\'campusInfoModule\')">\ud83c\udfdb\ufe0f Campus</button>';
     if (staffAccessAny(me)) {
-      nav.innerHTML += `<button class="dash-tab-btn" id="dashTab_staffManageModule" onclick="switchUserModule('staffManageModule')">\ud83d\udee0\ufe0f Workspace</button>`;
+      nav.innerHTML += '<button class="dash-tab-btn" id="dashTab_staffManageModule" onclick="switchUserModule(\'staffManageModule\')">\ud83d\udee0\ufe0f Workspace</button>';
     }
     populateMyProfileModule(me);
     applyStaffUiPermissions(me);
@@ -5368,6 +5545,48 @@
     }
   }
 
+
+  // ---- Navigation hubs (reduce top-level tabs) ----
+  var _hubState = { study: 'results', teach: 'classes', kind: '' };
+  function _hubBar() { return document.getElementById('dashHubBar'); }
+  function hideHubBar() {
+    var b = _hubBar();
+    if (!b) return;
+    b.classList.remove('show');
+    b.innerHTML = '';
+    _hubState.kind = '';
+  }
+  function setHubBar(kind, label, pills, activeKey) {
+    var b = _hubBar();
+    if (!b) return;
+    _hubState.kind = kind;
+    b.innerHTML = '<span class="hub-label">' + label + '</span>' + pills.map(function (p) {
+      return '<button type="button" class="hub-pill' + (p.key === activeKey ? ' active' : '') + '" data-hub="' + p.key + '">' + p.label + '</button>';
+    }).join('');
+    b.classList.add('show');
+    b.querySelectorAll('[data-hub]').forEach(function (btn) {
+      btn.onclick = function () {
+        var k = btn.getAttribute('data-hub');
+        if (kind === 'study') openStudyHub(k);
+        else openTeachHub(k);
+      };
+    });
+  }
+  function openStudyHub(which) {
+    which = which || _hubState.study || 'results';
+    _hubState.study = which;
+    var map = { results: 'studentResultsModule', goals: 'studentGoalsModule', quiz: 'quizModule' };
+    switchUserModule(map[which] || map.results);
+  }
+  function openTeachHub(which) {
+    which = which || _hubState.teach || 'classes';
+    _hubState.teach = which;
+    var map = { classes: 'myClassesModule', attd: 'attdModule', quiz: 'quizModule' };
+    switchUserModule(map[which] || map.classes);
+  }
+  window.openStudyHub = openStudyHub;
+  window.openTeachHub = openTeachHub;
+
   function switchUserModule(modId) {
     document.querySelectorAll('.dash-module').forEach(function (m) { m.style.display = 'none'; });
     var targetModule = document.getElementById(modId);
@@ -5383,7 +5602,39 @@
       btn.classList.remove('active');
     });
     var activeBtn = document.getElementById('dashTab_' + modId);
+    // Hub modules highlight parent Study / Teaching tab
+    if (!activeBtn) {
+      if (modId === 'studentResultsModule' || modId === 'studentGoalsModule' || (modId === 'quizModule' && currentUser && currentUser.role === 'STUDENT')) {
+        activeBtn = document.getElementById('dashTab_studyHub');
+      } else if (modId === 'myClassesModule' || modId === 'attdModule' || (modId === 'quizModule' && currentUser && currentUser.role !== 'STUDENT')) {
+        activeBtn = document.getElementById('dashTab_teachHub');
+      }
+    }
     if (activeBtn) activeBtn.classList.add('active');
+
+    // Second-row hub pills (only while inside a hub)
+    if (currentUser && currentUser.role === 'STUDENT' && (modId === 'studentResultsModule' || modId === 'studentGoalsModule' || modId === 'quizModule')) {
+      var sk = modId === 'studentGoalsModule' ? 'goals' : (modId === 'quizModule' ? 'quiz' : 'results');
+      _hubState.study = sk;
+      setHubBar('study', 'Study', [
+        { key: 'results', label: 'Results' },
+        { key: 'goals', label: 'Goals' },
+        { key: 'quiz', label: 'Quiz' }
+      ], sk);
+    } else if (modId === 'myClassesModule' || modId === 'attdModule' || (modId === 'quizModule' && currentUser && currentUser.role !== 'STUDENT')) {
+      var tk = modId === 'attdModule' ? 'attd' : (modId === 'quizModule' ? 'quiz' : 'classes');
+      _hubState.teach = tk;
+      var teachPills = [{ key: 'classes', label: 'My Classes' }];
+      if (currentUser && (currentUser.role === 'TEACHER' || (typeof hasPermission === 'function' && hasPermission(currentUser, 'ATTENDANCE_APPROVE')))) {
+        teachPills.push({ key: 'attd', label: 'Daily Attendance' });
+      }
+      if (currentUser && (currentUser.role === 'TEACHER' || (typeof hasPermission === 'function' && hasPermission(currentUser, 'QUIZ_MANAGE')))) {
+        teachPills.push({ key: 'quiz', label: 'Quiz' });
+      }
+      setHubBar('teach', 'Teaching', teachPills, tk);
+    } else {
+      hideHubBar();
+    }
 
     if (modId === 'studentProfileModule') { loadMyTickets(); loadStudentAttBeh(); loadStudentHomeSummary(); }
     if (modId === 'attdModule') openAttendance();
@@ -5397,38 +5648,58 @@
   }
 
   function switchAccSubTab(subId) {
-    var ff = document.getElementById('formFillupSubTab');
-    document.getElementById('feesSubTab').style.display = subId === 'feesSubTab' ? 'block' : 'none';
-    if (ff) ff.style.display = subId === 'formFillupSubTab' ? 'block' : 'none';
-    document.getElementById('proofSubTab').style.display = subId === 'proofSubTab' ? 'block' : 'none';
-    document.getElementById('btnAccFees').classList.toggle('active', subId === 'feesSubTab');
+    var ids = ['feesSubTab', 'formFillupSubTab', 'proofSubTab'];
+    if (ids.indexOf(subId) < 0) subId = 'feesSubTab';
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.style.display = id === subId ? 'block' : 'none';
+    });
+    var sel = document.getElementById('feeSectionSelect');
+    if (sel && sel.value !== subId) sel.value = subId;
+    var btnFees = document.getElementById('btnAccFees');
     var btnFf = document.getElementById('btnAccFormFill');
+    var btnPr = document.getElementById('btnAccProof');
+    if (btnFees) btnFees.classList.toggle('active', subId === 'feesSubTab');
     if (btnFf) btnFf.classList.toggle('active', subId === 'formFillupSubTab');
-    document.getElementById('btnAccProof').classList.toggle('active', subId === 'proofSubTab');
-    if (subId === 'formFillupSubTab') ffTagsRefresh_();
-    if (subId === 'feesSubTab') loadStudentFees();
+    if (btnPr) btnPr.classList.toggle('active', subId === 'proofSubTab');
+    if (subId === 'formFillupSubTab') {
+      try { ffTagsRefresh_(); } catch (e1) {}
+    }
+    if (subId === 'feesSubTab') {
+      try { loadStudentFees(); } catch (e2) {}
+    }
     if (subId === 'proofSubTab' && currentUser && currentUser.profile) {
       var p = currentUser.profile;
       var defaultRef = (p.roll || '') + (p.department || 'DEPT') + (p.semester || '');
       var refInput = document.getElementById('proofRefInput');
       if (refInput && !refInput.value) {
         refInput.value = defaultRef;
-        validatePaymentRef(defaultRef);
+        try { validatePaymentRef(defaultRef); } catch (e3) {}
       }
     }
   }
 
+
   function switchCampusSubTab(subId) {
-    document.getElementById('noticeSub').style.display = subId === 'noticeSub' ? 'block' : 'none';
-    document.getElementById('routineSub').style.display = subId === 'routineSub' ? 'block' : 'none';
-    document.getElementById('hostelSub').style.display = subId === 'hostelSub' ? 'block' : 'none';
-    document.getElementById('btnCampNotice').classList.toggle('active', subId === 'noticeSub');
-    document.getElementById('btnCampRoutine').classList.toggle('active', subId === 'routineSub');
-    document.getElementById('btnCampHostel').classList.toggle('active', subId === 'hostelSub');
+    var ids = ['noticeSub', 'routineSub', 'hostelSub'];
+    if (ids.indexOf(subId) < 0) subId = 'noticeSub';
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.style.display = id === subId ? 'block' : 'none';
+    });
+    var btnN = document.getElementById('btnCampNotice');
+    var btnR = document.getElementById('btnCampRoutine');
+    var btnH = document.getElementById('btnCampHostel');
+    if (btnN) btnN.classList.toggle('active', subId === 'noticeSub');
+    if (btnR) btnR.classList.toggle('active', subId === 'routineSub');
+    if (btnH) btnH.classList.toggle('active', subId === 'hostelSub');
+    var sel = document.getElementById('campusSectionSelect');
+    if (sel && sel.value !== subId) sel.value = subId;
     if (subId === 'noticeSub') loadAuthNotices();
     if (subId === 'routineSub') loadRoutinesAndDuty();
     if (subId === 'hostelSub') loadHostelInfo();
   }
+
 
   function applyAdminTheme(catId) {
     var m = document.getElementById('staffManageModule');
@@ -8050,18 +8321,9 @@ function loadRoutinesAndDuty() {
   }
 
   function switchGoalTab(tabId) {
-    var map = {
-      goalSitSub: 'btnGoalSit',
-      goalSuggestSub: 'btnGoalSuggest',
-      goalMineSub: 'btnGoalMine',
-      goalResSub: 'btnGoalRes'
-    };
-    Object.keys(map).forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) el.style.display = id === tabId ? 'block' : 'none';
-      var btn = document.getElementById(map[id]);
-      if (btn) btn.classList.toggle('active', id === tabId);
-    });
+    // Goals is a single scroll page now; keep ids for loaders, just scroll to section if present.
+    var el = document.getElementById(tabId);
+    if (el && el.scrollIntoView) try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
   }
 
   function acceptSuggestedGoal(btn) {
@@ -12712,19 +12974,19 @@ function loadFeeCollection() {
   }
 
   function switchResultTab(tabId) {
-    var map = {
-      midResultSub: 'btnMidResult',
-      finalResultSub: 'btnFinalResult',
-      resultHelpSub: 'btnResultHelp'
-    };
-    ['midResultSub', 'finalResultSub', 'resultHelpSub'].forEach(function (id) {
+    var ids = ['midResultSub', 'finalResultSub', 'resultHelpSub'];
+    if (ids.indexOf(tabId) < 0) tabId = 'midResultSub';
+    ids.forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.style.display = id === tabId ? 'block' : 'none';
     });
+    var map = { midResultSub: 'btnMidResult', finalResultSub: 'btnFinalResult', resultHelpSub: 'btnResultHelp' };
     Object.keys(map).forEach(function (id) {
       var btn = document.getElementById(map[id]);
       if (btn) btn.classList.toggle('active', id === tabId);
     });
+    var sel = document.getElementById('resultSectionSelect');
+    if (sel && sel.value !== tabId) sel.value = tabId;
   }
 
   // ---- Exam overview ----
@@ -14258,12 +14520,13 @@ function ffAdminList(btn) {
     var box = document.getElementById('ffListBox');
     if (!box) return;
     if (!window._ffListItems.length) { box.innerHTML = '<p style="color:#64748b;">No students.</p>'; return; }
-    var h = '<table class="account-table"><thead><tr><th>Roll</th><th>Name</th><th>Dept</th><th>Sem</th><th>Session</th><th>Base shown</th><th>Referred</th><th>Mid fine</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Status</th></tr></thead><tbody>';
+    var h = '<table class="account-table"><thead><tr><th>Roll</th><th>Name</th><th>Dept</th><th>Sem</th><th>Session</th><th>Form fee</th><th>Referred fee</th><th>Referred details</th><th>Mid fine</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Status</th></tr></thead><tbody>';
     window._ffListItems.forEach(function (x) {
       var st = x.payStatus || '';
       var col = st === 'CONFIRMED' ? '#10b981' : (st === 'PARTIAL' ? '#f59e0b' : (st === 'DUE' ? '#ef4444' : '#64748b'));
       h += '<tr><td><strong>' + ffEsc_(x.roll) + '</strong></td><td class="wrap-cell">' + ffEsc_(x.name) + '</td><td>' + ffEsc_(x.deptName || x.dept) +
         '</td><td>' + ffEsc_(x.semester) + '</td><td>' + ffEsc_(x.session || '') + '</td><td>' + ffMoney_(x.baseShown) + '</td><td>' + ffMoney_(x.referredTotal) +
+        '</td><td style="font-size:11.5px;line-height:1.45;white-space:nowrap;">' + ((Number(x.referredTotal) || 0) > 0 ? ffRefParts_((x.referred || {}).lines).map(function (t) { return ffEsc_(t); }).join('<br>') : '') +
         '</td><td>' + ffMoney_(x.midFine) + '</td><td><strong>' + ffMoney_(x.total) + '</strong></td><td>' + ffMoney_(x.paid) +
         '</td><td style="font-weight:700;color:' + col + ';">' + ffMoney_(x.remaining) + '</td><td><span style="background:' + col +
         ';color:#fff;padding:2px 6px;border-radius:4px;font-size:11px;">' + ffEsc_(st || '—') + '</span></td></tr>';
@@ -14275,12 +14538,13 @@ function ffExportExcel() {
   var rows = window._ffListItems || [];
   if (!rows.length) return alert('Load list first');
   var meta = window._ffListMeta || {};
-  var html = '<table><tr><th colspan="12">Form Fill-up Dues \u00b7 ' + ffEsc_(meta.examTag || '') +
+  var html = '<table><tr><th colspan="13">Form Fill-up Dues \u00b7 ' + ffEsc_(meta.examTag || '') +
     (meta.dept ? ' \u00b7 Dept ' + ffEsc_(meta.dept) : '') + (meta.semester ? ' \u00b7 Sem ' + ffEsc_(meta.semester) : '') + (meta.session ? ' \u00b7 Session ' + ffEsc_(meta.session) : '') + '</th></tr>' +
-    '<tr><th>Roll</th><th>Name</th><th>Dept</th><th>Sem</th><th>Session</th><th>BaseShown</th><th>Referred</th><th>MidFine</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Status</th></tr>';
+    '<tr><th>Roll</th><th>Name</th><th>Dept</th><th>Sem</th><th>Session</th><th>FormFee</th><th>ReferredFee</th><th>ReferredDetails</th><th>MidFine</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Status</th></tr>';
   rows.forEach(function (x) {
     html += '<tr><td>' + ffEsc_(x.roll) + '</td><td>' + ffEsc_(x.name) + '</td><td>' + ffEsc_(x.dept) + '</td><td>' + ffEsc_(x.semester) +
-      '</td><td>' + ffEsc_(x.session || '') + '</td><td>' + ffEsc_(x.baseShown) + '</td><td>' + ffEsc_(x.referredTotal) + '</td><td>' + ffEsc_(x.midFine) +
+      '</td><td>' + ffEsc_(x.session || '') + '</td><td>' + ffEsc_(x.baseShown) + '</td><td>' + ffEsc_(x.referredTotal) + '</td><td>' +
+      ffEsc_((Number(x.referredTotal) || 0) > 0 ? ffRefParts_((x.referred || {}).lines).join(' | ') : '') + '</td><td>' + ffEsc_(x.midFine) +
       '</td><td>' + ffEsc_(x.total) + '</td><td>' + ffEsc_(x.paid) + '</td><td>' + ffEsc_(x.remaining) + '</td><td>' + ffEsc_(x.payStatus) + '</td></tr>';
   });
   html += '</table>';
@@ -14294,10 +14558,12 @@ function ffExportPdf() {
     (meta.dept ? ' \u00b7 Dept ' + ffEsc_(meta.dept) : ' \u00b7 All depts') +
     (meta.semester ? ' \u00b7 Sem ' + ffEsc_(meta.semester) : ' \u00b7 All semesters') +
     (meta.session ? ' \u00b7 Session ' + ffEsc_(meta.session) : ' \u00b7 All sessions') + '</p>' +
-    '<table border="1" cellpadding="3" cellspacing="0" style="border-collapse:collapse;font-size:11px;width:100%;"><tr><th>Roll</th><th>Name</th><th>Dept</th><th>Sem</th><th>Session</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Status</th></tr>';
+    '<table border="1" cellpadding="3" cellspacing="0" style="border-collapse:collapse;font-size:11px;width:100%;"><tr><th>Roll</th><th>Name</th><th>Dept</th><th>Sem</th><th>Session</th><th>Form fee</th><th>Referred fee</th><th>Referred details</th><th>Mid fine</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Status</th></tr>';
   rows.forEach(function (x) {
     body += '<tr><td>' + ffEsc_(x.roll) + '</td><td>' + ffEsc_(x.name) + '</td><td>' + ffEsc_(x.deptName || x.dept) +
-      '</td><td>' + ffEsc_(x.semester) + '</td><td>' + ffEsc_(x.session || '') + '</td><td>' + ffMoney_(x.total) + '</td><td>' + ffMoney_(x.paid) +
+      '</td><td>' + ffEsc_(x.semester) + '</td><td>' + ffEsc_(x.session || '') + '</td><td>' + ffMoney_(x.baseShown) + '</td><td>' + ffMoney_(x.referredTotal) + '</td><td>' +
+      ffEsc_((Number(x.referredTotal) || 0) > 0 ? ffRefParts_((x.referred || {}).lines).join(' | ') : '') + '</td><td>' + ffMoney_(x.midFine) +
+      '</td><td>' + ffMoney_(x.total) + '</td><td>' + ffMoney_(x.paid) +
       '</td><td><strong>' + ffMoney_(x.remaining) + '</strong></td><td>' + ffEsc_(x.payStatus) + '</td></tr>';
   });
   body += '</table>';
@@ -14706,6 +14972,13 @@ function renderFormFillupLookupBlock_(r) {
   return html;
 }
 
+/* v17: referred detail text per semester, e.g. ["Sem 2 (3 sub): 1300", ...]. Empty for students without referred fee. */
+function ffRefParts_(lines) {
+  return (lines || []).map(function (l) {
+    return 'Sem ' + l.semester + ' (' + l.subjectCount + ' sub): ' + (Number(l.amount) || 0);
+  });
+}
+
 function loadFormFillupDues(btn) {
   var box = document.getElementById('ftFfDuesBox');
   if (!box) return;
@@ -14724,11 +14997,14 @@ function loadFormFillupDues(btn) {
   apiCall('feeDuesFormFillup', payload, sessionToken, btn || null, true).then(function (res) {
     var items = res.items || [];
     if (!items.length) { box.innerHTML = '<p style="font-size:13px;color:#64748b;">No form fill-up dues.</p>'; return; }
-    var headers = ['Roll', 'Name', 'Dept', 'Sem', 'Session', 'Exam', 'Form+Ref', 'Mid fine', 'Total', 'Paid', 'Rem form', 'Rem mid', 'Remaining', 'Status'];
+    var headers = ['Roll', 'Name', 'Dept', 'Sem', 'Session', 'Exam', 'Form fee', 'Referred fee', 'Referred details', 'Mid fine', 'Total', 'Paid', 'Rem form', 'Rem mid', 'Remaining', 'Status'];
     var rows = items.map(function (r) {
+      var refTot = Number(r.referredTotal) || 0;
+      var baseFee = (r.baseShown != null) ? r.baseShown : ((Number(r.formAndRef) || 0) - refTot);
       return [
         r.roll, r.name || '', r.deptName || r.dept || '', r.semester || '', r.session || '',
-        r.examTag || '', r.formAndRef, r.midFine, r.total, r.paid,
+        r.examTag || '', baseFee, refTot, refTot > 0 ? ffRefParts_(r.referred).join(' | ') : '',
+        r.midFine, r.total, r.paid,
         r.remainingFormRef, r.remainingMidFine, r.remaining, r.payStatus || ''
       ];
     });
@@ -14742,11 +15018,16 @@ function loadFormFillupDues(btn) {
     if (typeof peRemember_ === 'function') {
       peRemember_('feeDuesFf', 'Form Fill-up Dues', 'Pubergaon Polytechnic Institute \u00b7 Accounts', meta, headers, rows, 'ppi-form-fillup-dues');
     }
-    var h = '<table class="account-table"><thead><tr><th>Roll</th><th>Name</th><th>Dept</th><th>Sem</th><th>Session</th><th>Exam</th><th>Total</th><th>Paid</th><th>Rem form</th><th>Rem mid</th><th>Remaining</th><th>Status</th><th></th></tr></thead><tbody>';
+    var h = '<table class="account-table"><thead><tr><th>Roll</th><th>Name</th><th>Dept</th><th>Sem</th><th>Session</th><th>Exam</th><th>Form fee</th><th>Referred fee</th><th>Referred details</th><th>Mid fine</th><th>Total</th><th>Paid</th><th>Rem form</th><th>Rem mid</th><th>Remaining</th><th>Status</th><th></th></tr></thead><tbody>';
     items.forEach(function (r) {
+      var refTot = Number(r.referredTotal) || 0;
+      var baseFee = (r.baseShown != null) ? r.baseShown : ((Number(r.formAndRef) || 0) - refTot);
+      var refDetail = refTot > 0 ? ffRefParts_(r.referred).map(function (t) { return escapeHtml(t); }).join('<br>') : '';
       h += '<tr><td><strong>' + escapeHtml(String(r.roll)) + '</strong></td><td>' + escapeHtml(String(r.name || '')) + '</td><td>' +
         escapeHtml(String(r.deptName || r.dept || '')) + '</td><td>' + escapeHtml(String(r.semester || '')) + '</td><td>' +
-        escapeHtml(String(r.session || '')) + '</td><td>' + escapeHtml(String(r.examTag || '')) + '</td><td>' + escapeHtml(String(r.total)) + '</td><td>' + escapeHtml(String(r.paid)) +
+        escapeHtml(String(r.session || '')) + '</td><td>' + escapeHtml(String(r.examTag || '')) + '</td><td>' + escapeHtml(String(baseFee)) +
+        '</td><td>' + escapeHtml(String(refTot)) + '</td><td style="font-size:11.5px;line-height:1.45;white-space:nowrap;">' + refDetail +
+        '</td><td>' + escapeHtml(String(r.midFine)) + '</td><td><strong>' + escapeHtml(String(r.total)) + '</strong></td><td>' + escapeHtml(String(r.paid)) +
         '</td><td>' + escapeHtml(String(r.remainingFormRef)) + '</td><td>' + escapeHtml(String(r.remainingMidFine)) +
         '</td><td style="font-weight:700;color:#b91c1c;">' + escapeHtml(String(r.remaining)) + '</td><td>' + escapeHtml(String(r.payStatus || '')) +
         '</td><td class="action-col"><button type="button" class="btn-sm btn-success" onclick="quickCollectFormFillup(\'' +
@@ -16140,12 +16421,15 @@ function admitMineApply_(i, btn) {
   var out=wrap.querySelector('[onclick*="executeLogout"]'), head=out; while(head && head.parentNode!==wrap) head=head.parentNode;
   if(head && head!==wrap) head.classList.add('app-hide');
   function visible(e){ return e.getClientRects().length>0; }
-  function buttons(bar){ return Array.prototype.filter.call(bar.querySelectorAll('button'),visible); }
+  function buttons(bar){
+    var sel=bar.querySelector&&bar.querySelector('select');
+    if(sel) return Array.prototype.map.call(sel.options,function(o){ return {textContent:o.text, click:function(){ sel.value=o.value; sel.dispatchEvent(new Event('change',{bubbles:true})); }}; });
+    return Array.prototype.filter.call(bar.querySelectorAll('button'),visible); }
   function clean(t){ return t.trim().replace(/\s+/g,' '); }
   function reset(){ path=[]; body.classList.remove('app-sub','app-tool'); Array.prototype.forEach.call(wrap.querySelectorAll('.app-used'),function(e){e.classList.remove('app-used')}); }
   function nextBar(){
     var last=path.length?path[path.length-1].bar:null;
-    return Array.prototype.filter.call(wrap.querySelectorAll('.sub-tabs'),function(b){
+    return Array.prototype.filter.call(wrap.querySelectorAll('.sub-tabs,#dashHubBar,.sec-top-switch,.fee-top-switch'),function(b){
       return !b.classList.contains('app-used') && visible(b) && buttons(b).length && (!last || last.compareDocumentPosition(b)&4); })[0];
   }
   var ICONS=[[/attend/i,'✅'],[/mark|mid|final|cgpa/i,'📝'],[/result|report|summary/i,'📊'],[/pay|receipt|fee|due|salary|ledger|account|fill|waiver/i,'💳'],[/certif/i,'📜'],[/notice/i,'📢'],[/exam|seat|admit/i,'🗓️'],[/routine|class/i,'📅'],[/hostel/i,'🏨'],[/ticket|applic|request/i,'🎟️'],[/student|staff|teacher|profile|people/i,'👤'],[/goal|focus|plan/i,'🎯'],[/setting|system|role/i,'⚙️']];
@@ -16169,7 +16453,7 @@ function admitMineApply_(i, btn) {
     if(p){ p.bar.classList.remove('app-used'); menu(p.name,p.bar); }
     else { reset(); body.classList.add('app-home'); }
   }
-  var atm=$('attdModule'); if(atm) new MutationObserver(function(){ if(body.classList.contains('app-tool') && !path.length && nextBar()) show(rootName); }).observe(atm,{childList:true,subtree:true});
+  var atm=$('attdModule'); var hb=$('dashHubBar'); if(atm) new MutationObserver(function(){ if(body.classList.contains('app-tool') && !path.length && nextBar()) show(rootName); }).observe(atm,{childList:true,subtree:true});
   var mcw=$('mcWorkCard'); if(mcw) new MutationObserver(function(){ if(body.classList.contains('app-tool') && !path.length) show(rootName); }).observe(mcw,{attributes:true,attributeFilter:['style']});
   [$('appHome'),$('appBar')].forEach(function(el){ el.addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b) return; var c=b.cloneNode(true), i=c.querySelector('i'); if(i) i.remove(); rootName=c.textContent.trim(); reset();
@@ -16202,6 +16486,7 @@ function admitMineApply_(i, btn) {
  #myClassesModule:not(.app-assigned):has(#mcWorkCard:not([style*="none"])) .app-subj{display:none!important}
  #myClassesModule.app-assigned #mcWorkCard{display:none!important}
  #accountsLedgerModule.app-admit>:not(.app-keep){display:none!important}
+ #accountsLedgerModule.app-admit #admitMyBox:empty::before{content:"No admit card is published for you yet.";display:block;background:#fff;border-radius:16px;padding:18px;color:#64748b;text-align:center}
  #attdModule{background:#fff;color:#0f172a;border-radius:16px;padding:14px;box-shadow:0 1px 6px rgba(15,23,42,.09)}
 }
 </style>
@@ -16237,12 +16522,13 @@ function admitMineApply_(i, btn) {
   if(subj&&bar){ subj.classList.add('app-subj');
     var as=document.createElement('button'); as.type='button'; as.className='sub-tab-btn'; as.textContent='📚 Assigned subjects'; bar.insertBefore(as,bar.firstChild);
     bar.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) mc.classList.toggle('app-assigned',b===as); }); }
-  /* Fees: mid admit card button */
-  var box=$('admitMyBox'), fbar=ac.querySelector('.sub-tabs');
-  if(box&&fbar){ box.classList.add('app-keep'); ac.appendChild(box);
-    var ad=document.createElement('button'); ad.type='button'; ad.className='sub-tab-btn'; ad.textContent='🎫 Admit card'; fbar.appendChild(ad);
-    fbar.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; ac.classList.toggle('app-admit',b===ad); box.style.display=b===ad?'':'none'; if(b===ad) admitMineLoad_(); });
-    box.style.display='none'; }
+  /* Fees: mid admit card as an option of the Fees section menu */
+  var box=$('admitMyBox'), fsel=$('feeSectionSelect');
+  if(box&&fsel){ box.classList.add('app-keep'); ac.appendChild(box); box.style.display='none';
+    var op=document.createElement('option'); op.value='app_admit'; op.textContent='🎫 Admit card'; fsel.appendChild(op);
+    fsel.addEventListener('change',function(e){
+      if(fsel.value==='app_admit'){ e.stopImmediatePropagation(); ac.classList.add('app-admit'); box.style.display=''; admitMineLoad_(); }
+      else { ac.classList.remove('app-admit'); box.style.display='none'; } },true); }
   window.appExtra=function(){
     if(role()!=='student') return [];
     var p=Array.prototype.filter.call($('userDashTabsNav').querySelectorAll('button'),function(b){return /profile/i.test(b.textContent)})[0];
@@ -16429,6 +16715,801 @@ if('serviceWorker' in navigator) window.addEventListener('load',function(){navig
       $('atBody').innerHTML = r.rows.length ? '<div class="admin-table-container"><table>' + r.rows.map(function (x) {
         return '<tr>' + x.map(function (v) { return '<td>' + esc(v) + '</td>'; }).join('') + '</tr>';
       }).join('') + '</table></div>' : '<p>Nothing to show.</p>';
+    }, fail);
+  }
+})();
+</script>
+<!-- ===== Quiz module (v28) =====
+  PATCH: paste this whole block at the very END of the frontend file (after the Daily attendance module block).
+  It adds a "Quiz" tab to the student and teacher dashboards. No other part of the portal is edited. -->
+<style>
+#quizModule .btn-submit,#quizModule .btn-sm{width:auto;margin:4px 6px 4px 0}
+#quizModule .qz-card{border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:12px;margin:0 0 10px}
+#quizModule .qz-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#quizModule .qz-title{font-weight:700;font-size:15px;margin:0 0 3px;overflow-wrap:anywhere}
+#quizModule .qz-meta{font-size:12.5px;color:#64748b;margin:2px 0}
+#quizModule .qz-badge{display:inline-block;border-radius:20px;padding:2px 9px;font-size:11px;font-weight:700;margin-right:4px;background:#e0f2fe;color:#075985}
+#quizModule .qz-badge.rev{background:#fef3c7;color:#92400e}
+#quizModule .qz-badge.ok{background:#d1fae5;color:#065f46}
+#quizModule .qz-badge.no{background:#fee2e2;color:#991b1b}
+#quizModule .qz-badge.gr{background:#e2e8f0;color:#334155}
+#quizModule .qz-note{background:#fff8e1;border-radius:10px;padding:9px 12px;font-size:13px;color:#4a3b00;margin:0 0 10px}
+#quizModule .qz-timer{position:sticky;top:0;z-index:5;background:#0f172a;color:#fff;border-radius:10px;padding:8px 12px;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px}
+#quizModule .qz-timer.low{background:#b91c1c}
+#quizModule .qz-q{border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin:0 0 10px;background:#fff}
+#quizModule .qz-q p{margin:0 0 8px;font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap}
+#quizModule .qz-opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin:0 0 6px;cursor:pointer;min-height:44px}
+#quizModule .qz-opt input{width:20px;height:20px;margin:1px 0 0;flex:none}
+#quizModule .qz-opt span{overflow-wrap:anywhere}
+#quizModule .qz-opt.sel{border-color:#2563eb;background:#eff6ff}
+#quizModule .qz-opt.right{border-color:#10b981;background:#ecfdf5}
+#quizModule .qz-opt.wrong{border-color:#ef4444;background:#fef2f2}
+#quizModule .qz-big{font-size:42px;font-weight:800;text-align:center;margin:6px 0}
+#quizModule .qz-bar{height:10px;background:#e2e8f0;border-radius:6px;overflow:hidden}
+#quizModule .qz-bar i{display:block;height:100%;background:#2563eb}
+#quizModule .qz-bar i.bad{background:#ef4444}
+#quizModule input[type=text],#quizModule input[type=number],#quizModule input[type=datetime-local],#quizModule select,#quizModule textarea{width:100%;box-sizing:border-box}
+#quizModule .qz-g2{display:grid;grid-template-columns:1fr;gap:0 10px}
+@media(min-width:620px){#quizModule .qz-g2{grid-template-columns:1fr 1fr}}
+#quizModule .qz-pick{display:flex;gap:8px;align-items:flex-start;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;margin:0 0 6px;font-size:13.5px}
+#quizModule .qz-pick input{width:20px;height:20px;flex:none;margin:1px 0 0}
+#quizModule .qz-img{display:block;max-width:100%;height:auto;min-height:36px;margin:6px 0;border-radius:8px;background:#f1f5f9;cursor:zoom-in}
+#quizModule .qz-img.zoom{max-width:none;cursor:zoom-out}
+#quizModule .qz-q,#quizModule .qz-card{overflow-x:auto}
+#quizModule .qz-bdgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+#quizModule .qz-bdg{border:1px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center;background:#fff}
+#quizModule .qz-bdg .i{font-size:28px;display:block}
+#quizModule .qz-bdg small{display:block;color:#64748b;font-size:11.5px;margin-top:2px}
+#quizModule .qz-bdg.lock{opacity:.55;filter:grayscale(1)}
+#quizModule .qz-lb{display:flex;gap:10px;align-items:center;border:1px solid #e2e8f0;border-radius:10px;padding:9px 12px;margin:0 0 6px;background:#fff}
+#quizModule .qz-lb.me{border-color:#2563eb;background:#eff6ff}
+#quizModule .qz-lb .rk{width:34px;text-align:center;font-weight:800;font-size:18px;flex:none}
+#quizModule .qz-lb .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+#quizModule .qz-lb .pt{font-weight:800;text-align:right;flex:none}
+body.dark-mode #quizModule .qz-bdg,body.dark-mode #quizModule .qz-lb{background:#1e293b;border-color:#334155;color:#e2e8f0}
+body.dark-mode #quizModule .qz-card,body.dark-mode #quizModule .qz-q,body.dark-mode #quizModule .qz-pick{background:#1e293b;border-color:#334155;color:#e2e8f0}
+body.dark-mode #quizModule .qz-opt{border-color:#334155}
+</style>
+<script>
+(function () {
+  var pane, me = null, cur = null, tState = { subjects: [], quizzes: [], bank: [], sel: {}, editId: '', subject: '' };
+  function $(id) { return document.getElementById(id); }
+  function esc(v) { return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function call(a, d, b) { return apiCall(a, d || {}, sessionToken, b || null); }
+  function fail(e) { if (e && e.code === 'BUSY') return; }          // apiCall already shows the message
+  function qget(action, data) {        // quiet call (no loading overlay) for pictures
+    return fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: action, token: sessionToken, data: data }) })
+      .then(function (r) { return r.json(); }).then(function (r) { if (!r.ok) throw r; return r.data; });
+  }
+  var imgCache = {}, imgQ = [], imgBusy = 0;
+  function imgTag(params) { return '<img class="qz-img" alt="Loading picture..." data-p="' + esc(JSON.stringify(params)) + '">'; }
+  function fillImgs(root) {
+    root.querySelectorAll('img[data-p]').forEach(function (im) {
+      var key = im.getAttribute('data-p');
+      if (imgCache[key]) { im.src = imgCache[key]; im.removeAttribute('data-p'); return; }
+      imgQ.push({ im: im, key: key });
+    });
+    pumpImgs();
+  }
+  function pumpImgs() {
+    while (imgBusy < 2 && imgQ.length) {
+      var j = imgQ.shift();
+      if (!document.body.contains(j.im)) continue;
+      imgBusy++;
+      (function (j) {
+        qget('quizImage', JSON.parse(j.key)).then(function (r) {
+          if (Object.keys(imgCache).length > 40) imgCache = {};
+          imgCache[j.key] = r.data; j.im.src = r.data; j.im.removeAttribute('data-p');
+        }).catch(function () { j.im.alt = 'Picture could not be loaded'; }).then(function () { imgBusy--; pumpImgs(); });
+      })(j);
+    }
+  }
+  function shrink(file) {              // any picture -> small JPEG (max ~100 KB) so it fits in the sheet/Drive
+    return new Promise(function (res, rej) {
+      if (!/^image\//.test(file.type)) return rej(new Error('Choose a picture file.'));
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        URL.revokeObjectURL(url);
+        var m = Math.max(im.naturalWidth, im.naturalHeight) || 1, steps = [[900, 0.8], [800, 0.7], [700, 0.6], [600, 0.55], [500, 0.5]];
+        for (var i = 0; i < steps.length; i++) {
+          var k = Math.min(1, steps[i][0] / m), cv = document.createElement('canvas');
+          cv.width = Math.max(1, Math.round(im.naturalWidth * k)); cv.height = Math.max(1, Math.round(im.naturalHeight * k));
+          var cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(im, 0, 0, cv.width, cv.height);
+          var d = cv.toDataURL('image/jpeg', steps[i][1]);
+          if (d.length - 23 <= 130000) return res(d);
+        }
+        rej(new Error('This picture is too detailed. Crop it or use a simpler one.'));
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); rej(new Error('Could not read this picture.')); };
+      im.src = url;
+    });
+  }
+  function isStudent() { return me && me.role === 'STUDENT'; }
+  document.addEventListener('click', function (e) { var t = e.target; if (t && t.classList && t.classList.contains('qz-img') && pane && pane.contains(t)) t.classList.toggle('zoom'); });
+  function ensurePane() {
+    pane = $('quizModule');
+    if (!pane) {
+      var at = $('attdModule');
+      pane = document.createElement('div'); pane.id = 'quizModule'; pane.className = 'dash-module'; pane.style.display = 'none';
+      if (at && at.parentNode) at.parentNode.insertBefore(pane, at); else document.body.appendChild(pane);
+    }
+  }
+  function canTeach(m) {
+    if (!m) return false;
+    if (m.role === 'TEACHER') return true;
+    return typeof hasPermission === 'function' && hasPermission(m, 'QUIZ_MANAGE');
+  }
+  // ---- hook into the existing dashboard ----
+  var origRender = window.renderDashboard;
+  if (typeof origRender === 'function') {
+    window.renderDashboard = function (m) {
+      origRender.apply(this, arguments);
+      try {
+        me = m; ensurePane();
+        // Quiz lives under Study (students) / Teaching (staff) hubs — no extra top tab
+      } catch (e) { console.error(e); }
+    };
+  }
+  var origSwitch = window.switchUserModule;
+  if (typeof origSwitch === 'function') {
+    window.switchUserModule = function (id) {
+      origSwitch.apply(this, arguments);
+      if (id === 'quizModule') openQuiz();
+    };
+  }
+  function openQuiz() {
+    ensurePane();
+    if (!me && typeof currentUser !== 'undefined') me = currentUser;
+    if (cur && !cur.done) { renderExam(); return; }
+    if (isStudent()) studentHome(); else teacherHome();
+  }
+  window.openQuiz = openQuiz;
+
+  // =================== STUDENT ===================
+  function studentHome(tab) {
+    pane.innerHTML = '<h4>&#128221; Quiz</h4><div class="sub-tabs"><button type="button" class="sub-tab-btn active" data-t="list">Quizzes</button><button type="button" class="sub-tab-btn" data-t="lb">Leaderboard</button><button type="button" class="sub-tab-btn" data-t="prog">Progress &amp; badges</button></div><div id="qzBody"><p>Loading...</p></div>';
+    var tabs = pane.querySelectorAll('[data-t]');
+    function show(t) {
+      tabs.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-t') === t); });
+      if (t === 'prog') progress(); else if (t === 'lb') leaderboard('week'); else list();
+    }
+    tabs.forEach(function (b) { b.onclick = function () { show(b.getAttribute('data-t')); }; });
+    show(tab || 'list');
+  }
+  function when(q) {
+    var s = '';
+    if (q.opens) s += 'Opens ' + esc(q.opens.replace('T', ' ')) + '. ';
+    if (q.closes) s += 'Closes ' + esc(q.closes.replace('T', ' ')) + '.';
+    return s;
+  }
+  function list() {
+    call('quizSHome').then(function (r) {
+      var b = $('qzBody');
+      if (!b) return;
+      var sk = r.streak && r.streak.current > 0 ? '<div class="qz-note">&#128293; <b>' + esc(r.streak.current) + '-day quiz streak</b>' + (r.streak.today ? '' : '. Take a quiz today to keep it going.') + '</div>' : '';
+      if (!r.quizzes.length) { b.innerHTML = sk + '<p>No quiz for your class yet.</p>'; return; }
+      b.innerHTML = sk + '<div class="qz-note">&#128161; <b>Practice</b> quizzes show the answers right after you submit. <b>Teacher-checked</b> quizzes show score and answers after your teacher publishes them.</div>' + r.quizzes.map(function (q) {
+        var st = q.state === 'OPEN' ? '<span class="qz-badge ok">Open</span>' : q.state === 'UPCOMING' ? '<span class="qz-badge gr">Upcoming</span>' : '<span class="qz-badge no">Closed</span>';
+        var act = '';
+        if (q.inProgress && q.canStart) act += '<button type="button" class="btn-submit" data-start="' + esc(q.quizId) + '">Continue</button>';
+        else if (q.canStart) act += '<button type="button" class="btn-submit" data-start="' + esc(q.quizId) + '">' + (q.attempts ? 'Try again' : 'Start') + '</button>';
+        if (q.lastVisible) act += '<button type="button" class="btn-sm" data-rev="' + esc(q.lastAttemptId) + '">View answers</button>';
+        var line = '';
+        if (q.waitingForTeacher) line = '<div class="qz-meta">&#9203; Submitted. Waiting for your teacher to check and publish answers.</div>';
+        else if (q.bestPct !== null) line = '<div class="qz-meta">Best score: <b>' + esc(q.bestPct) + '%</b> &middot; Attempts: ' + esc(q.attempts) + '</div>';
+        return '<div class="qz-card"><div class="qz-row"><div><div class="qz-title">' + esc(q.title) + '</div>' +
+          '<span class="qz-badge' + (q.mode === 'REVIEWED' ? ' rev">Teacher-checked' : '">Practice') + '</span>' + st + '</div></div>' +
+          '<div class="qz-meta">' + esc(q.subject) + ' &middot; ' + esc(q.qCount) + ' questions &middot; ' + (q.minutes ? esc(q.minutes) + ' min' : 'No time limit') +
+          (q.maxAttempts ? ' &middot; ' + esc(q.maxAttempts) + ' attempt' : '') + '</div>' +
+          (q.instructions ? '<div class="qz-meta">' + esc(q.instructions) + '</div>' : '') + '<div class="qz-meta">' + when(q) + '</div>' + line + '<div>' + act + '</div></div>';
+      }).join('');
+      b.querySelectorAll('[data-start]').forEach(function (x) { x.onclick = function () { start(x.getAttribute('data-start'), x); }; });
+      b.querySelectorAll('[data-rev]').forEach(function (x) { x.onclick = function () { review(x.getAttribute('data-rev'), x); }; });
+    }, fail);
+  }
+  function progress() {
+    call('quizProgress').then(function (p) {
+      var b = $('qzBody');
+      if (!b) return;
+      var top = '<div class="qz-card"><div class="qz-row"><div><div class="qz-title">&#128293; ' + esc(p.streak.current) + '-day streak</div><div class="qz-meta">Best streak: ' + esc(p.streak.best) + ' days. Take at least one quiz a day.</div></div></div></div>' +
+        '<div class="qz-card"><div class="qz-title">Badges (' + p.badges.filter(function (x) { return x.have; }).length + '/' + p.badges.length + ')</div><div class="qz-bdgs">' + p.badges.map(function (x) {
+          return '<div class="qz-bdg' + (x.have ? '' : ' lock') + '"><span class="i">' + x.icon + '</span><b>' + esc(x.label) + '</b><small>' + esc(x.desc) + '</small>' + (x.have ? '' : '<small>' + esc(x.cur) + '/' + esc(x.target) + '</small>') + '</div>';
+        }).join('') + '</div></div>';
+      if (!p.attempts && !p.waiting) { b.innerHTML = top + '<p>No finished quiz yet. Your progress will show here.</p>'; return; }
+      b.innerHTML = top + '<div class="qz-card"><div class="qz-big">' + esc(p.avgPct) + '%</div><div class="qz-meta" style="text-align:center">Average over ' + esc(p.attempts) + ' quiz attempt(s)' +
+        (p.waiting ? ' &middot; ' + esc(p.waiting) + ' waiting for teacher' : '') + '</div></div>' +
+        '<div class="qz-card"><div class="qz-title">By subject</div>' + p.subjects.map(function (s) {
+          return '<div style="margin:8px 0"><div class="qz-row"><span>' + esc(s.subject) + '</span><b>' + esc(s.avgPct) + '%</b></div><div class="qz-bar"><i class="' + (s.avgPct < 40 ? 'bad' : '') + '" style="width:' + Math.min(100, Math.max(2, s.avgPct)) + '%"></i></div><div class="qz-meta">' + esc(s.attempts) + ' attempts &middot; best ' + esc(s.bestPct) + '%</div></div>';
+        }).join('') + '</div>' +
+        '<div class="qz-card"><div class="qz-title">Recent</div>' + p.recent.slice().reverse().map(function (r) {
+          return '<div class="qz-row" style="padding:4px 0;border-bottom:1px solid #e2e8f0"><span>' + esc(r.title) + ' <span class="qz-meta">' + esc(r.at) + '</span></span><b>' + esc(r.pct) + '%</b></div>';
+        }).join('') + '</div>' +
+        '<div class="qz-note">&#127919; Every finished quiz is counted on your <b>Quiz practice</b> goal in the Goals tab (made for you automatically). You can change the target there.</div>';
+    }, fail);
+  }
+  function leaderboard(period) {
+    call('quizLeaderboard', { period: period }).then(function (r) {
+      var b = $('qzBody');
+      if (!b) return;
+      if (!r.enabled) { b.innerHTML = '<p>The leaderboard is turned off.</p>'; return; }
+      var medal = function (n) { return n === 1 ? '&#129351;' : n === 2 ? '&#129352;' : n === 3 ? '&#129353;' : '#' + esc(n); };
+      var row = function (x) { return '<div class="qz-lb' + (x.me ? ' me' : '') + '"><span class="rk">' + medal(x.rank) + '</span><span class="nm">' + esc(x.name) + (x.me ? ' (you)' : '') + '<div class="qz-meta">' + esc(x.quizzes) + ' quiz &middot; avg ' + esc(x.avg) + '%</div></span><span class="pt">' + esc(x.points) + '<div class="qz-meta">points</div></span></div>'; };
+      var tabs = [['week', 'This week'], ['month', '30 days'], ['all', 'All time']].map(function (t) { return '<button type="button" class="btn-sm" data-p="' + t[0] + '"' + (t[0] === r.period ? ' style="font-weight:800;border:2px solid #2563eb"' : '') + '>' + t[1] + '</button>'; }).join('');
+      var inTop = r.me && r.top.some(function (x) { return x.me; });
+      b.innerHTML = '<div>' + tabs + '</div><div class="qz-note" style="margin-top:8px">Your class only. Points = your best score of each quiz, added up (so retakes do not pile up). Only quizzes whose answers are visible to you count. It never changes your mid or final marks.</div>' +
+        (r.top.length ? r.top.map(row).join('') : '<p>No one has finished a quiz in this period yet. Be the first!</p>') +
+        (r.me && !inTop ? '<div class="qz-meta" style="text-align:center">...</div>' + row(r.me) : '') +
+        (!r.me ? '<div class="qz-note">Finish a quiz in this period to join the board.</div>' : '<div class="qz-meta">' + esc(r.total) + ' of ' + esc(r.classSize) + ' classmates are on the board.</div>');
+      b.querySelectorAll('[data-p]').forEach(function (x) { x.onclick = function () { leaderboard(x.getAttribute('data-p')); }; });
+    }, fail);
+  }
+  function start(id, btn) {
+    call('quizStart', { quizId: id }, btn).then(function (r) {
+      cur = { paper: r.paper, answers: r.paper.answers || {}, offset: r.paper.serverNow - Date.now(), done: false, dirty: false };
+      renderExam();
+    }, fail);
+  }
+  var timerId = null, saveId = null;
+  function stopTimers() { clearInterval(timerId); clearInterval(saveId); timerId = saveId = null; window.onbeforeunload = null; }
+  function renderExam() {
+    var p = cur.paper;
+    pane.innerHTML = '<h4>&#128221; ' + esc(p.title) + '</h4>' +
+      '<div class="qz-timer" id="qzTimer"><span id="qzClock">' + (p.deadlineMs ? '' : 'No time limit') + '</span><span id="qzCount"></span></div>' +
+      (p.instructions ? '<div class="qz-note">' + esc(p.instructions) + '</div>' : '') +
+      p.questions.map(function (q, i) {
+        return '<div class="qz-q" data-id="' + esc(q.id) + '"><p>' + (i + 1) + '. ' + esc(q.text) + '</p>' + (q.img ? imgTag({ attemptId: p.attemptId, itemId: q.id }) : '') + q.opts.map(function (o, j) {
+          return '<label class="qz-opt' + (cur.answers[q.id] === o.k ? ' sel' : '') + '"><input type="radio" name="q_' + esc(q.id) + '" value="' + esc(o.k) + '"' + (cur.answers[q.id] === o.k ? ' checked' : '') + '><span><b>' + 'ABCD'.charAt(j) + '.</b> ' + esc(o.t) + '</span></label>';
+        }).join('') + '</div>';
+      }).join('') + '<button type="button" class="btn-submit" id="qzSubmit">Submit quiz</button>';
+    pane.querySelectorAll('.qz-q').forEach(function (box) {
+      box.addEventListener('change', function (ev) {
+        var t = ev.target; if (!t || t.type !== 'radio') return;
+        cur.answers[box.getAttribute('data-id')] = t.value; cur.dirty = true;
+        box.querySelectorAll('.qz-opt').forEach(function (l) { l.classList.toggle('sel', l.querySelector('input').checked); });
+        count(); saveSoon();
+      });
+    });
+    fillImgs(pane);
+    $('qzSubmit').onclick = function () { askSubmit(this); };
+    count(); tick();
+    stopTimers();
+    timerId = setInterval(tick, 1000);
+    saveId = setInterval(function () { if (cur && cur.dirty) autosave(); }, 15000);
+    window.onbeforeunload = function () { return 'Your quiz is running.'; };
+    window.scrollTo && window.scrollTo(0, 0);
+  }
+  function count() {
+    var n = Object.keys(cur.answers).length, el = $('qzCount');
+    if (el) el.textContent = n + '/' + cur.paper.questions.length + ' answered';
+  }
+  function tick() {
+    if (!cur || cur.done || !cur.paper.deadlineMs) return;
+    var left = Math.floor((cur.paper.deadlineMs - (Date.now() + cur.offset)) / 1000), el = $('qzClock'), box = $('qzTimer');
+    if (!el) return;
+    if (left <= 0) { el.textContent = 'Time is up, submitting...'; stopTimers(); doSubmit(null, true); return; }
+    var m = Math.floor(left / 60), s = left % 60;
+    el.textContent = '\u23f1 ' + m + ':' + (s < 10 ? '0' : '') + s;
+    box.classList.toggle('low', left <= 60);
+  }
+  var saveT = null;
+  function saveSoon() { clearTimeout(saveT); saveT = setTimeout(autosave, 3000); }
+  function autosave() {
+    if (!cur || cur.done) return;
+    cur.dirty = false;
+    // quiet background save: no loading overlay
+    fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'quizSaveAns', token: sessionToken, data: { attemptId: cur.paper.attemptId, answers: cur.answers } }) })
+      .then(function (r) { return r.json(); }).then(function (r) { if (!r.ok) cur.dirty = true; }).catch(function () { cur.dirty = true; });
+  }
+  function askSubmit(btn) {
+    var left = cur.paper.questions.length - Object.keys(cur.answers).length;
+    var msg = left ? left + ' question(s) are not answered. Submit anyway?' : 'Submit your answers now? You cannot change them after this.';
+    ppiConfirm(msg, { okLabel: 'Submit', cancelLabel: 'Keep working' }).then(function (ok) { if (ok) doSubmit(btn, false); });
+  }
+  function doSubmit(btn, auto) {
+    if (!cur || cur.done || cur.submitting) return;
+    cur.submitting = true; clearTimeout(saveT);
+    call('quizSubmit', { attemptId: cur.paper.attemptId, answers: cur.answers }, btn).then(function (r) {
+      cur.done = true; stopTimers(); result(r);
+    }, function (e) {
+      cur.submitting = false;
+      if (auto) { cur.done = true; stopTimers(); pane.innerHTML = '<p>Could not submit automatically. Open the Quiz tab again.</p>'; cur = null; }
+    });
+  }
+  function result(r) {
+    var html = '<h4>&#128221; ' + esc(r.title) + '</h4><div class="qz-card">';
+    if (r.visible) {
+      html += '<div class="qz-big" style="color:' + (r.pass ? '#047857' : '#b91c1c') + '">' + esc(r.score) + '/' + esc(r.total) + '</div><div style="text-align:center"><b>' + esc(r.pct) + '%</b> &middot; ' + (r.pass ? 'Passed' : 'Below pass mark') + '</div>' +
+        (r.late ? '<div class="qz-note">Submitted after the time limit. Only answers saved before the deadline were counted.</div>' : '') +
+        '<div style="text-align:center;margin-top:10px"><button type="button" class="btn-submit" id="qzSee">Show answers</button></div>';
+      if (r.goalCreated) html += '<div class="qz-note">&#127919; We added a weekly goal "Quiz practice" (quizzes per week) to your Goals tab. Every quiz you finish counts on it.</div>';
+      if (r.newBadges && r.newBadges.length) html += '<div class="qz-note">&#127942; New badge' + (r.newBadges.length > 1 ? 's' : '') + ': <b>' + r.newBadges.map(function (x) { return x.icon + ' ' + esc(x.label); }).join(', ') + '</b></div>';
+      if (r.streak >= 2) html += '<div class="qz-note">&#128293; ' + esc(r.streak) + '-day quiz streak!</div>';
+    } else {
+      if (r.goalCreated) html += '<div class="qz-note">&#127919; We added a weekly goal "Quiz practice" to your Goals tab. Every quiz you finish counts on it.</div>';
+      html += '<div class="qz-big">&#9989;</div><p style="text-align:center">' + esc(r.message) + '</p>' +
+        (r.late ? '<div class="qz-note">Submitted after the time limit. Only answers saved before the deadline were counted.</div>' : '');
+    }
+    html += '</div><button type="button" class="btn-sm" id="qzBack">Back to quizzes</button>';
+    pane.innerHTML = html;
+    if ($('qzSee')) $('qzSee').onclick = function () { review(r.attemptId, this); };
+    $('qzBack').onclick = function () { cur = null; studentHome(); };
+  }
+  function review(attemptId, btn) {
+    call('quizReview', { attemptId: attemptId }, btn).then(function (r) {
+      pane.innerHTML = '<h4>&#128221; ' + esc(r.title) + '</h4><div class="qz-card"><div class="qz-big">' + esc(r.score) + '/' + esc(r.total) + ' <small>(' + esc(r.pct) + '%)</small></div></div>' +
+        r.items.map(function (it, i) {
+          return '<div class="qz-q"><p>' + (i + 1) + '. ' + esc(it.text) + ' ' + (it.mine ? (it.ok ? '<span class="qz-badge ok">Correct</span>' : '<span class="qz-badge no">Wrong</span>') : '<span class="qz-badge gr">Not answered</span>') + '</p>' + (it.img ? imgTag({ attemptId: attemptId, itemId: it.id }) : '') +
+            it.opts.map(function (o, j) {
+              var c = o.k === it.correct ? ' right' : (o.k === it.mine ? ' wrong' : '');
+              return '<div class="qz-opt' + c + '"><span><b>' + 'ABCD'.charAt(j) + '.</b> ' + esc(o.t) + (o.k === it.correct ? ' &#10003;' : '') + (o.k === it.mine && o.k !== it.correct ? ' (your answer)' : '') + '</span></div>';
+            }).join('') + (it.explain ? '<div class="qz-meta">&#128161; ' + esc(it.explain) + '</div>' : '') + '</div>';
+        }).join('') + '<button type="button" class="btn-sm" id="qzBack">Back to quizzes</button>';
+      $('qzBack').onclick = function () { cur = null; studentHome(); };
+      fillImgs(pane);
+      window.scrollTo && window.scrollTo(0, 0);
+    }, fail);
+  }
+
+  // =================== TEACHER ===================
+  function teacherHome(tab) {
+    call('quizTHome').then(function (r) {
+      tState.subjects = r.subjects; tState.quizzes = r.quizzes; tState.max = r.maxQuestions; tState.sessions = r.sessions || [];
+      pane.innerHTML = '<h4>&#128221; Quiz</h4><div class="sub-tabs"><button type="button" class="sub-tab-btn" data-t="mine">My quizzes</button><button type="button" class="sub-tab-btn" data-t="bank">Question bank</button><button type="button" class="sub-tab-btn" data-t="new">New quiz</button></div><div id="qzBody"></div>';
+      var tabs = pane.querySelectorAll('[data-t]');
+      tabs.forEach(function (b) { b.onclick = function () { tState.editId = tState.editId; showT(b.getAttribute('data-t')); }; });
+      window.qzShowT = showT;
+      function showT(t) {
+        tabs.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-t') === t); });
+        if (t === 'bank') bankTab(); else if (t === 'new') newTab(); else mineTab();
+      }
+      showT(tab || 'mine');
+    }, fail);
+  }
+  function subjOptions(sel) {
+    if (!tState.subjects.length) return '<option value="">No subject assigned to you</option>';
+    return tState.subjects.map(function (s) {
+      return '<option value="' + esc(s.id) + '"' + (s.id === sel ? ' selected' : '') + '>' + esc(s.name + ' (' + s.code + ') \u00b7 ' + s.deptName + ' \u00b7 Sem ' + s.sem) + '</option>';
+    }).join('');
+  }
+  function loadBank(sid) {
+    tState.subject = sid;
+    return sid ? call('quizBankList', { subjectId: sid }).then(function (r) { tState.bank = r.items; }) : Promise.resolve(tState.bank = []);
+  }
+  // ---- question bank ----
+  function bankTab() {
+    var b = $('qzBody'), sid = tState.subject || (tState.subjects[0] && tState.subjects[0].id) || '';
+    b.innerHTML = '<div class="form-group"><label>Subject</label><select id="qbSub">' + subjOptions(sid) + '</select></div><div id="qbImport"></div><div id="qbForm"></div><div id="qbList"></div>';
+    $('qbSub').onchange = function () { loadBank(this.value).then(drawBank); };
+    loadBank(sid).then(function () { qForm(null); drawBank(); importUI(); }, fail);
+  }
+  function qForm(q) {
+    var o = q ? q.options : { A: '', B: '', C: '', D: '' };
+    $('qbForm').innerHTML = '<div class="qz-card"><div class="qz-title">' + (q ? 'Edit question' : 'Add a question') + '</div>' +
+      '<div class="form-group"><label>Question *</label><textarea id="qbText" rows="3" maxlength="500">' + esc(q ? q.text : '') + '</textarea></div>' +
+      '<div class="qz-g2">' + ['A', 'B', 'C', 'D'].map(function (k) {
+        return '<div class="form-group"><label><input type="radio" name="qbAns" value="' + k + '"' + (q && q.answer === k ? ' checked' : '') + ' style="width:auto;margin-right:6px">Option ' + k + (k < 'C' ? ' *' : '') + '</label><input type="text" maxlength="200" id="qbo' + k + '" value="' + esc(o[k]) + '"></div>';
+      }).join('') + '</div><div class="qz-meta">Tick the radio button of the correct option.</div>' +
+      '<div class="qz-g2"><div class="form-group"><label>Chapter (optional)</label><input type="text" id="qbCh" maxlength="60" value="' + esc(q ? q.chapter : '') + '"></div>' +
+      '<div class="form-group"><label>Difficulty</label><select id="qbDf">' + ['EASY', 'MEDIUM', 'HARD'].map(function (d) { return '<option' + (q && q.difficulty === d || !q && d === 'MEDIUM' ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select></div></div>' +
+      '<div class="form-group"><label>Explanation (shown with the answer)</label><input type="text" id="qbEx" maxlength="300" value="' + esc(q ? q.explain : '') + '"></div>' +
+      '<div class="form-group"><label>Picture (optional: diagram, circuit, figure)</label><input type="file" id="qbImg" accept="image/*"><div class="qz-meta">Large pictures are shrunk automatically. Students see it above the options.</div>' +
+      (q && q.img ? '<div id="qbImgCur"><div class="qz-meta">This question has a picture. <button type="button" class="btn-sm" id="qbImgView">View</button> <label><input type="checkbox" id="qbImgDel" style="width:auto"> Remove it</label></div></div>' : '') + '</div>' +
+      '<button type="button" class="btn-submit" id="qbSave">' + (q ? 'Update question' : 'Save question') + '</button>' + (q ? '<button type="button" class="btn-sm" id="qbCancel">Cancel</button>' : '') + '</div>';
+    $('qbSave').onclick = function () {
+      var ans = pane.querySelector('input[name=qbAns]:checked');
+      var d = { subjectId: $('qbSub').value, qid: q ? q.qid : '', text: $('qbText').value, answer: ans ? ans.value : '', chapter: $('qbCh').value, difficulty: $('qbDf').value, explain: $('qbEx').value,
+        options: { A: $('qboA').value, B: $('qboB').value, C: $('qboC').value, D: $('qboD').value } };
+      if (!d.answer) { alert('Choose the correct option.'); return; }
+      var btn = this, file = $('qbImg').files[0], del = $('qbImgDel') && $('qbImgDel').checked;
+      function finish() { return call('quizBankSave', d, btn).then(function () { return loadBank(d.subjectId); }).then(function () { qForm(null); drawBank(); }); }
+      if (file) {
+        shrink(file).then(function (b64) { return call('quizImageUpload', { subjectId: d.subjectId, imageBase64: b64 }, btn); })
+          .then(function (r) { d.imageId = r.imageId; return finish(); }).catch(function (e) { if (e && e.message && !e.code) alert(e.message); });
+      } else { if (del) d.imageId = ''; finish().catch(fail); }
+    };
+    if ($('qbImgView')) $('qbImgView').onclick = function () {
+      var c = $('qbImgCur'); if (c.querySelector('img')) return;
+      c.insertAdjacentHTML('beforeend', imgTag({ qid: q.qid })); fillImgs(c);
+    };
+    if (q) $('qbCancel').onclick = function () { qForm(null); };
+  }
+  function drawBank() {
+    var box = $('qbList');
+    if (!box) return;
+    box.innerHTML = '<div class="qz-meta">' + tState.bank.length + ' question(s) in this subject</div>' + tState.bank.map(function (q, i) {
+      return '<div class="qz-card"><div class="qz-title">' + (i + 1) + '. ' + esc(q.text) + '</div>' + ['A', 'B', 'C', 'D'].filter(function (k) { return q.options[k]; }).map(function (k) {
+        return '<div class="qz-meta">' + (k === q.answer ? '<b>&#10003; ' : '') + k + '. ' + esc(q.options[k]) + (k === q.answer ? '</b>' : '') + '</div>';
+      }).join('') + '<div class="qz-meta">' + esc(q.chapter) + ' ' + esc(q.difficulty) + ' &middot; ' + esc(q.by) + '</div>' +
+        (q.img ? '<button type="button" class="btn-sm" data-v="' + esc(q.qid) + '">&#128444; View picture</button>' : '') + '<button type="button" class="btn-sm" data-e="' + esc(q.qid) + '">Edit</button><button type="button" class="btn-sm" data-d="' + esc(q.qid) + '">Delete</button></div>';
+    }).join('');
+    box.querySelectorAll('[data-v]').forEach(function (x) {
+      x.onclick = function () { if (x.nextElementSibling && x.nextElementSibling.tagName === 'IMG') return; x.insertAdjacentHTML('afterend', imgTag({ qid: x.getAttribute('data-v') })); fillImgs(x.parentNode); };
+    });
+    box.querySelectorAll('[data-e]').forEach(function (x) { x.onclick = function () { qForm(tState.bank.filter(function (q) { return q.qid === x.getAttribute('data-e'); })[0]); window.scrollTo && $('qbForm').scrollIntoView(); }; });
+    box.querySelectorAll('[data-d]').forEach(function (x) {
+      x.onclick = function () {
+        ppiConfirm('Delete this question from the bank? Quizzes already made keep their own copy.', { okLabel: 'Delete', danger: true }).then(function (ok) {
+          if (ok) call('quizBankDelete', { qid: x.getAttribute('data-d') }, x).then(function () { return loadBank(tState.subject); }).then(drawBank, fail);
+        });
+      };
+    });
+  }
+  // ---- import: Excel / CSV / PDF / picture / pasted text -> preview -> bank ----
+  var CDN = { xlsx: 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+    pdf: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', pdfWorker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
+    ocr: 'https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js' };
+  var libs = {};
+  function loadLib(url) {
+    if (!libs[url]) libs[url] = new Promise(function (res, rej) {
+      var s = document.createElement('script'); s.src = url; s.onload = res; s.onerror = function () { delete libs[url]; rej(new Error('Could not load a helper library. Check your internet and try again.')); };
+      document.head.appendChild(s);
+    });
+    return libs[url];
+  }
+  var BN = '\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef', LET = { A: 'A', B: 'B', C: 'C', D: 'D', a: 'A', b: 'B', c: 'C', d: 'D', '\u0995': 'A', '\u0996': 'B', '\u0997': 'C', '\u0998': 'D', '1': 'A', '2': 'B', '3': 'C', '4': 'D' };
+  function nd(t) { return String(t).replace(/[\u09e6-\u09ef]/g, function (c) { return BN.indexOf(c); }).replace(/\u00a0/g, ' '); }   // same length, so offsets match the original
+  var OPT_L = '[A-Da-d\u0995\u0996\u0997\u0998]';
+  var RX_ANS = new RegExp('^(?:correct\\s+answer|correct\\s+ans|correct\\s+option|answer|ans|key|\u09b8\u09a0\u09bf\u0995\\s*\u0989\u09a4\u09cd\u09a4\u09b0|\u0989\u09a4\u09cd\u09a4\u09b0)\\s*[:\\-\u2013=.]?\\s*\\(?\\s*(' + OPT_L + '|[1-4])\\s*\\)?(?![A-Za-z])', 'i');
+  var RX_EXP = /^(?:explanation|explain|exp|reason|\u09ac\u09cd\u09af\u09be\u0996\u09cd\u09af\u09be)\s*[:\-\u2013]\s*/i;
+  var RX_QNUM = /^\s*(?:(?:Q|Question|\u09aa\u09cd\u09b0\u09b6\u09cd\u09a8)\s*\.?\s*\(?\d{1,3}\)?\s*[\.\:\-\)]?\s*(?=\S)|\(?\d{1,3}\s*[\)\.\:\-]\s*(?=\D))/i;
+  var RX_OPT = new RegExp('^\\(?(' + OPT_L + ')\\s*[\\)\\.\\:\u0964]\\s*');
+  function splitInline(s) {            // "text (A) x (B) y (C) z (D) w"  ->  {head, opts} ; needs A then B in order
+    var n = nd(s), pos = [], from = 0, ks = ['A', 'B', 'C', 'D'], i;
+    for (i = 0; i < 4; i++) {
+      var L = ks[i], alt = L + L.toLowerCase() + ['\u0995', '\u0996', '\u0997', '\u0998'][i];
+      var rx = new RegExp('(?:^|\\s)\\(?[' + alt + ']\\s*[\\)\\.\\:\u0964]\\s*', 'g'); rx.lastIndex = from;
+      var m = rx.exec(n);
+      if (!m) break;
+      var at = m.index + (/^\s/.test(m[0]) ? 1 : 0);
+      pos.push({ k: L, at: at, end: m.index + m[0].length }); from = m.index + m[0].length;
+    }
+    if (pos.length < 2) return null;
+    var o = {};
+    pos.forEach(function (p, j) { o[p.k] = s.slice(p.end, j + 1 < pos.length ? pos[j + 1].at : s.length).trim(); });
+    return { head: s.slice(0, pos[0].at).trim(), opts: o };
+  }
+  function parseMcq(text) {
+    var lines = String(text || '').replace(/\r\n?/g, '\n').split('\n').map(function (l) { return l.replace(/[ \t]+/g, ' ').trim(); }).filter(Boolean);
+    var numbered = lines.filter(function (l) { return RX_QNUM.test(nd(l)); }).length, docNum = numbered >= 2;
+    var items = [], cur = null;
+    function begin(t) { cur = { text: '', options: {}, answer: '', explain: '', last: 'q' }; items.push(cur); addQ(t); }
+    function addQ(t) {
+      var sp = splitInline(t);
+      if (sp) { cur.text = (cur.text ? cur.text + ' ' : '') + sp.head; for (var k in sp.opts) cur.options[k] = sp.opts[k]; cur.last = 'D'; var ks = Object.keys(sp.opts); cur.last = ks[ks.length - 1]; }
+      else cur.text = (cur.text ? cur.text + ' ' : '') + t;
+    }
+    lines.forEach(function (l) {
+      var n = nd(l), m;
+      if ((m = RX_ANS.exec(n)) && cur) { cur.answer = LET[m[1]] || ''; cur.last = 'ans'; return; }
+      if ((m = RX_EXP.exec(n)) && cur) { cur.explain = l.slice(m[0].length).trim(); cur.last = 'exp'; return; }
+      if ((m = RX_QNUM.exec(n))) { begin(l.slice(m[0].length).trim()); return; }
+      if ((m = RX_OPT.exec(n)) && cur) {
+        var sp = splitInline(l);
+        if (sp && sp.head === '' ) { for (var k in sp.opts) cur.options[k] = sp.opts[k]; var kk = Object.keys(sp.opts); cur.last = kk[kk.length - 1]; return; }
+        var L = LET[m[1]];
+        if (L && cur.options[L] === undefined) { cur.options[L] = l.slice(m[0].length).trim(); cur.last = L; return; }
+      }
+      if (!cur) { begin(l); return; }
+      var nOpt = Object.keys(cur.options).length;
+      if (!docNum && nOpt >= 2 && (cur.answer || cur.options.D !== undefined) && cur.last !== 'exp') { begin(l); return; }
+      if (cur.last === 'exp') cur.explain += ' ' + l;
+      else if (nOpt && cur.last !== 'q' && cur.last !== 'ans') cur.options[cur.last] += ' ' + l;
+      else if (cur.last === 'ans') begin(l);
+      else addQ(l);
+    });
+    return items.filter(function (i) { return i.text.length >= 3; }).map(function (i) {
+      return { text: i.text.trim(), options: { A: i.options.A || '', B: i.options.B || '', C: i.options.C || '', D: i.options.D || '' }, answer: i.answer, explain: i.explain.trim(), chapter: '', difficulty: '' };
+    });
+  }
+  var HDR = { q: ['question', 'questions', 'q', 'text', 'mcq', '\u09aa\u09cd\u09b0\u09b6\u09cd\u09a8'], A: ['a', 'option a', 'opt a', 'option1', 'option 1', 'a)', '(a)', '\u0995'], B: ['b', 'option b', 'opt b', 'option2', 'option 2', 'b)', '(b)', '\u0996'],
+    C: ['c', 'option c', 'opt c', 'option3', 'option 3', 'c)', '(c)', '\u0997'], D: ['d', 'option d', 'opt d', 'option4', 'option 4', 'd)', '(d)', '\u0998'],
+    ans: ['answer', 'ans', 'correct', 'correct answer', 'correct option', 'key', '\u0989\u09a4\u09cd\u09a4\u09b0'], exp: ['explanation', 'explain', 'exp', 'reason', '\u09ac\u09cd\u09af\u09be\u0996\u09cd\u09af\u09be'],
+    ch: ['chapter', 'topic', '\u0985\u09a7\u09cd\u09af\u09be\u09af\u09bc'], df: ['difficulty', 'level'] };
+  function normAns(v, o) {
+    var s = String(v === undefined || v === null ? '' : v).trim();
+    if (!s) return '';
+    var m = /^\(?\s*([A-Da-d\u0995\u0996\u0997\u0998]|[1-4])\s*\)?\.?$/.exec(nd(s));
+    if (m) return LET[m[1]] || '';
+    var t = s.toLowerCase();
+    for (var k in o) if (o[k] && String(o[k]).trim().toLowerCase() === t) return k;
+    return '';
+  }
+  function rowsToItems(rows) {
+    rows = rows.filter(function (r) { return r.some(function (c) { return String(c).trim(); }); });
+    if (!rows.length) return [];
+    var idx = null, first = rows[0].map(function (c) { return String(c).trim().toLowerCase(); });
+    var map = {}, hits = 0;
+    Object.keys(HDR).forEach(function (k) { var j = first.findIndex(function (c) { return HDR[k].indexOf(c) >= 0; }); if (j >= 0) { map[k] = j; hits++; } });
+    if (map.q !== undefined && hits >= 3) { idx = map; rows = rows.slice(1); }
+    else idx = { q: 0, A: 1, B: 2, C: 3, D: 4, ans: 5, exp: 6, ch: 7, df: 8 };
+    if (!idx.q && idx.q !== 0) return [];
+    function g(r, k) { return idx[k] === undefined ? '' : String(r[idx[k]] === undefined ? '' : r[idx[k]]).trim(); }
+    return rows.map(function (r) {
+      var o = { A: g(r, 'A'), B: g(r, 'B'), C: g(r, 'C'), D: g(r, 'D') };
+      var d = g(r, 'df').toUpperCase();
+      return { text: g(r, 'q'), options: o, answer: normAns(g(r, 'ans'), o), explain: g(r, 'exp'), chapter: g(r, 'ch'), difficulty: ['EASY', 'MEDIUM', 'HARD'].indexOf(d) >= 0 ? d : '' };
+    }).filter(function (i) { return i.text; });
+  }
+  window.__qzParse = parseMcq; window.__qzRows = rowsToItems;
+
+  function setStatus(t) { var e = $('qiStatus'); if (e) e.textContent = t; }
+  function readXlsx(file) {
+    if (/\.csv$/i.test(file.name)) return file.text().then(function (t) { return loadLib(CDN.xlsx).then(function () { return XLSX.read(t.replace(/^\ufeff/, ''), { type: 'string' }); }); }).then(sheetRows);
+    return loadLib(CDN.xlsx).then(function () { return file.arrayBuffer(); }).then(function (b) { return XLSX.read(b, { type: 'array' }); }).then(sheetRows);
+  }
+  function sheetRows(wb) {
+    for (var i = 0; i < wb.SheetNames.length; i++) {
+      var rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[i]], { header: 1, defval: '', raw: false });
+      if (rows.length) return rowsToItems(rows);
+    }
+    return [];
+  }
+  function ocrOne(src, lang) {
+    return loadLib(CDN.ocr).then(function () {
+      return Tesseract.recognize(src, lang, { logger: function (m) { if (m && m.status) setStatus('Reading picture: ' + m.status + (m.progress ? ' ' + Math.round(m.progress * 100) + '%' : '')); } });
+    }).then(function (r) { return r.data.text || ''; });
+  }
+  function pdfText(file, lang) {
+    var doc, pages = [], scanned = false;
+    return loadLib(CDN.pdf).then(function () { pdfjsLib.GlobalWorkerOptions.workerSrc = CDN.pdfWorker; return file.arrayBuffer(); })
+      .then(function (b) { return pdfjsLib.getDocument({ data: b }).promise; })
+      .then(function (d) {
+        doc = d; var n = Math.min(d.numPages, 15), p = Promise.resolve();
+        for (var i = 1; i <= n; i++) (function (i) {
+          p = p.then(function () { setStatus('Reading PDF page ' + i + '/' + n); return doc.getPage(i); }).then(function (pg) {
+            return pg.getTextContent().then(function (tc) { return { pg: pg, tc: tc }; });
+          }).then(function (o) {
+            var rows = [];
+            o.tc.items.forEach(function (it) {
+              if (!it.str || !it.str.trim()) return;
+              var y = it.transform[5], x = it.transform[4], row = rows.filter(function (r) { return Math.abs(r.y - y) < 3; })[0];
+              if (!row) { row = { y: y, cells: [] }; rows.push(row); }
+              row.cells.push({ x: x, s: it.str });
+            });
+            rows.sort(function (a, b) { return b.y - a.y; });
+            var txt = rows.map(function (r) { return r.cells.sort(function (a, b) { return a.x - b.x; }).map(function (c) { return c.s; }).join(' '); }).join('\n');
+            pages.push({ pg: o.pg, txt: txt });
+          });
+        })(i);
+        return p;
+      }).then(function () {
+        var chars = pages.reduce(function (t, p) { return t + p.txt.length; }, 0);
+        if (chars >= 40 * pages.length) return pages.map(function (p) { return p.txt; }).join('\n');
+        scanned = true; var out = [], q = Promise.resolve();                    // scanned PDF: draw each page and read it as a picture
+        pages.forEach(function (p, i) {
+          q = q.then(function () {
+            setStatus('Scanned PDF, reading page ' + (i + 1) + '/' + pages.length);
+            var vp = p.pg.getViewport({ scale: 2 }), cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
+            return p.pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise.then(function () { return ocrOne(cv, lang); });
+          }).then(function (t) { out.push(t); });
+        });
+        return q.then(function () { return out.join('\n'); });
+      });
+  }
+  function readFiles(files, lang) {
+    var f = files[0], name = f.name || '', big = 15 * 1024 * 1024;
+    if (f.size > big) return Promise.reject(new Error('File is too big (max 15 MB).'));
+    if (/\.(xlsx|xls|csv)$/i.test(name)) return readXlsx(f).then(function (it) { return { items: it, src: 'Excel/CSV' }; });
+    if (/\.pdf$/i.test(name) || f.type === 'application/pdf') return pdfText(f, lang).then(function (t) { return { items: parseMcq(t), src: 'PDF', text: t }; });
+    if (/\.txt$/i.test(name)) return f.text().then(function (t) { return { items: parseMcq(t), src: 'text', text: t }; });
+    if (/^image\//.test(f.type) || /\.(png|jpe?g|webp|bmp)$/i.test(name)) {
+      var list = Array.prototype.slice.call(files, 0, 8), out = [], p = Promise.resolve();
+      list.forEach(function (x, i) { p = p.then(function () { setStatus('Picture ' + (i + 1) + '/' + list.length + '...'); return ocrOne(x, lang); }).then(function (t) { out.push(t); }); });
+      return p.then(function () { var t = out.join('\n'); return { items: parseMcq(t), src: 'picture', text: t }; });
+    }
+    return Promise.reject(new Error('Use an Excel, CSV, PDF, text file or a picture (png/jpg).'));
+  }
+  function importUI() {
+    var box = $('qbImport');
+    if (!box) return;
+    box.innerHTML = '<details class="qz-card"><summary class="qz-title" style="cursor:pointer">&#128229; Import questions (Excel, PDF, picture)</summary>' +
+      '<div class="qz-meta" style="margin:8px 0">Excel/CSV is the most accurate. For PDF and pictures, write each question like: <b>1.</b> question, options <b>A)</b> <b>B)</b> <b>C)</b> <b>D)</b>, and a line <b>Ans: B</b>. You can check and fix everything before saving.</div>' +
+      '<button type="button" class="btn-sm" id="qiTpl">Download Excel template (CSV)</button>' +
+      '<div class="form-group" style="margin-top:8px"><label>Choose file</label><input type="file" id="qiFile" accept=".xlsx,.xls,.csv,.txt,.pdf,image/*" multiple></div>' +
+      '<div class="form-group"><label>Language in PDF/picture</label><select id="qiLang"><option value="eng+ben">English + Bangla</option><option value="eng">English only (faster)</option><option value="ben">Bangla only</option></select></div>' +
+      '<div class="form-group"><label>Or paste text</label><textarea id="qiPaste" rows="4" placeholder="1. Which layer is IP?&#10;A) Data link  B) Network  C) Transport  D) Session&#10;Ans: B"></textarea></div>' +
+      '<button type="button" class="btn-submit" id="qiRead">Read file / text</button><div class="qz-meta" id="qiStatus"></div><div id="qiPrev"></div></details>';
+    $('qiTpl').onclick = function () {
+      var csv = '\ufeffQuestion,A,B,C,D,Answer,Explanation,Chapter,Difficulty\r\n"Which layer handles IP addressing?","Data link","Network","Transport","Session","B","Network layer routes packets","Chapter 1","EASY"\r\n"1 byte = ? bits","4","6","8","16","C","","Chapter 1","EASY"\r\n';
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'quiz-question-template.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    };
+    $('qiRead').onclick = function () {
+      var files = $('qiFile').files, pasted = $('qiPaste').value, btn = this;
+      if (!files.length && pasted.trim().length < 10) { alert('Choose a file or paste some text first.'); return; }
+      btn.disabled = true; $('qiPrev').innerHTML = ''; setStatus('Working...');
+      var job = files.length ? readFiles(files, $('qiLang').value) : Promise.resolve({ items: parseMcq(pasted), src: 'text' });
+      job.then(function (r) {
+        setStatus('');
+        if (!r.items.length) { $('qiPrev').innerHTML = '<div class="qz-note">No question found. Check the format (numbered questions, options A) B) C) D)).</div>'; return; }
+        showImportPreview(r.items.slice(0, 300), r.src, r.items.length);
+      }).catch(function (e) { setStatus(''); alert((e && e.message) || 'Could not read this file.'); }).then(function () { btn.disabled = false; });
+    };
+  }
+  function itemCard(it, i) {
+    var o = it.options;
+    return '<div class="qz-card qi-item"><div class="qz-row"><b>#' + (i + 1) + '</b><span class="qi-badge"></span><button type="button" class="btn-sm qi-del">Remove</button></div>' +
+      '<textarea class="qi-t" rows="2" maxlength="500">' + esc(it.text) + '</textarea>' +
+      ['A', 'B', 'C', 'D'].map(function (k) {
+        return '<label class="qz-pick" style="align-items:center"><input type="radio" name="qia' + i + '" value="' + k + '"' + (it.answer === k ? ' checked' : '') + '><span>' + k + '</span><input type="text" class="qi-o" data-k="' + k + '" maxlength="200" style="flex:1;width:auto" value="' + esc(o[k]) + '"></label>';
+      }).join('') + '<input type="text" class="qi-e" maxlength="300" placeholder="Explanation (optional)" value="' + esc(it.explain) + '" style="margin-top:4px">' +
+      '<input type="hidden" class="qi-c" value="' + esc(it.chapter) + '"><input type="hidden" class="qi-d" value="' + esc(it.difficulty) + '"></div>';
+  }
+  function readCard(c) {
+    var o = {}; c.querySelectorAll('.qi-o').forEach(function (x) { o[x.getAttribute('data-k')] = x.value.trim(); });
+    var a = c.querySelector('input[type=radio]:checked');
+    return { text: c.querySelector('.qi-t').value.trim(), options: o, answer: a ? a.value : '', explain: c.querySelector('.qi-e').value.trim(), chapter: c.querySelector('.qi-c').value, difficulty: c.querySelector('.qi-d').value };
+  }
+  function itemOk(x) { return x.text.length >= 3 && x.options.A && x.options.B && x.answer && x.options[x.answer]; }
+  function showImportPreview(items, src, total) {
+    var box = $('qiPrev');
+    box.innerHTML = '<div class="qz-note" id="qiSum"></div>' + (total > items.length ? '<div class="qz-note">Only the first ' + items.length + ' of ' + total + ' questions are shown. Import the rest in another file.</div>' : '') +
+      '<div class="qz-g2"><div class="form-group"><label>Chapter for all (optional)</label><input type="text" id="qiCh" maxlength="60"></div><div class="form-group"><label>Difficulty for all</label><select id="qiDf"><option value="">Keep as is / Medium</option><option>EASY</option><option>MEDIUM</option><option>HARD</option></select></div></div>' +
+      '<div id="qiList">' + items.map(itemCard).join('') + '</div><button type="button" class="btn-submit" id="qiSave">Save ready questions</button>';
+    function refresh() {
+      var cards = box.querySelectorAll('.qi-item'), ready = 0;
+      cards.forEach(function (c, i) {
+        var ok = itemOk(readCard(c)), b = c.querySelector('.qi-badge'); if (ok) ready++;
+        b.className = 'qi-badge qz-badge ' + (ok ? 'ok' : 'no'); b.textContent = ok ? 'Ready' : 'Needs correct answer / options';
+        c.querySelector('b').textContent = '#' + (i + 1);
+      });
+      $('qiSum').innerHTML = 'Read from ' + esc(src) + ': <b>' + cards.length + '</b> questions, <b>' + ready + '</b> ready, ' + (cards.length - ready) + ' need attention. Tick the correct option for each question.';
+      $('qiSave').textContent = 'Save ' + ready + ' ready question' + (ready === 1 ? '' : 's'); $('qiSave').disabled = !ready;
+    }
+    box.addEventListener('input', refresh); box.addEventListener('change', refresh);
+    box.addEventListener('click', function (e) { if (e.target.classList && e.target.classList.contains('qi-del')) { var c = e.target.closest('.qi-item'); c.parentNode.removeChild(c); refresh(); } });
+    refresh();
+    $('qiSave').onclick = function () {
+      var sid = $('qbSub').value, ch = $('qiCh').value, df = $('qiDf').value, btn = this;
+      var ready = Array.prototype.map.call(box.querySelectorAll('.qi-item'), readCard).filter(itemOk).map(function (x) { if (ch) x.chapter = ch; if (df) x.difficulty = df; return x; });
+      if (!sid || !ready.length) return;
+      var chunks = [], cur = [];
+      ready.forEach(function (x) {
+        if (cur.length && (cur.length >= 30 || JSON.stringify(cur.concat([x])).length > 12000)) { chunks.push(cur); cur = []; }
+        cur.push(x);
+      });
+      if (cur.length) chunks.push(cur);
+      var saved = 0, dup = 0, bad = 0;
+      (function next(i) {
+        if (i >= chunks.length) return done();
+        setStatus('Saving ' + (i + 1) + '/' + chunks.length + '...');
+        call('quizBankImport', { subjectId: sid, items: chunks[i] }, btn).then(function (r) { saved += r.saved; dup += r.duplicates; bad += r.invalid.length; next(i + 1); }, function () { setStatus(''); alert('Stopped. ' + saved + ' question(s) were saved before the problem.'); loadBank(sid).then(drawBank); });
+      })(0);
+      function done() {
+        setStatus(''); box.innerHTML = '';
+        alert('Imported ' + saved + ' question(s).' + (dup ? ' ' + dup + ' already in the bank (skipped).' : '') + (bad ? ' ' + bad + ' invalid (skipped).' : ''));
+        loadBank(sid).then(function () { drawBank(); });
+      }
+    };
+  }
+
+  // ---- new / edit quiz ----
+  function newTab(pre) {
+    var b = $('qzBody'), q = pre || { title: '', mode: 'PRACTICE', minutes: 0, passPct: 40, opens: '', closes: '', session: '', shuffle: true, maxAttempts: 0, instructions: '' };
+    var sid = q.subjectId || tState.subject || (tState.subjects[0] && tState.subjects[0].id) || '';
+    if (!pre) { tState.sel = {}; tState.editId = ''; }
+    b.innerHTML = '<div class="qz-card"><div class="qz-title">' + (tState.editId ? 'Edit draft quiz' : 'New quiz') + '</div>' +
+      '<div class="form-group"><label>Title *</label><input type="text" id="qnTitle" maxlength="100" value="' + esc(q.title) + '"></div>' +
+      '<div class="form-group"><label>Subject *</label><select id="qnSub">' + subjOptions(sid) + '</select></div>' +
+      '<div class="form-group"><label>Type *</label><select id="qnMode"><option value="PRACTICE"' + (q.mode === 'PRACTICE' ? ' selected' : '') + '>Practice: students see answers right after submit</option><option value="REVIEWED"' + (q.mode === 'REVIEWED' ? ' selected' : '') + '>Teacher-checked: answers shown after you publish them</option></select></div>' +
+      '<div class="qz-g2"><div class="form-group"><label>Time limit (minutes, 0 = none for practice)</label><input type="number" id="qnMin" min="0" max="300" value="' + esc(q.minutes) + '"></div>' +
+      '<div class="form-group"><label>Pass mark (%)</label><input type="number" id="qnPass" min="0" max="100" value="' + esc(q.passPct) + '"></div>' +
+      '<div class="form-group"><label>Opens (optional)</label><input type="datetime-local" data-no-paste="1" id="qnOpen" value="' + esc(q.opens) + '"></div>' +
+      '<div class="form-group"><label>Closes (optional)</label><input type="datetime-local" data-no-paste="1" id="qnClose" value="' + esc(q.closes) + '"></div>' +
+      '<div class="form-group"><label>Session</label><select id="qnSes"><option value="">All sessions</option>' + tState.sessions.map(function (s) { return '<option value="' + esc(s.value) + '"' + (q.session === s.value ? ' selected' : '') + '>' + esc(s.label) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="form-group" id="qnAttWrap"><label>Attempts per student (0 = unlimited)</label><input type="number" id="qnAtt" min="0" max="50" value="' + esc(q.maxAttempts) + '"></div></div>' +
+      '<div class="form-group"><label><input type="checkbox" id="qnShuf"' + (q.shuffle ? ' checked' : '') + ' style="width:auto"> Shuffle questions and options for each student</label></div>' +
+      '<div class="form-group"><label>Instructions (optional)</label><input type="text" id="qnIns" maxlength="400" value="' + esc(q.instructions) + '"></div></div>' +
+      '<div class="qz-card"><div class="qz-title">Choose questions <span id="qnCnt" class="qz-badge"></span></div><div class="qz-meta">Add questions in the Question bank tab first. Max ' + esc(tState.max) + ' per quiz.</div><div id="qnPick"></div></div>' +
+      '<button type="button" class="btn-submit" id="qnSave">Save as draft</button>' + (tState.editId ? '<button type="button" class="btn-sm" id="qnCancel">Cancel</button>' : '');
+    function mode() { $('qnAttWrap').style.display = $('qnMode').value === 'REVIEWED' ? 'none' : ''; }
+    $('qnMode').onchange = mode; mode();
+    $('qnSub').onchange = function () { loadBank(this.value).then(function () { tState.sel = {}; pick(); }); };
+    loadBank(sid).then(pick, fail);
+    $('qnSave').onclick = function () { saveQuiz(this); };
+    if (tState.editId) $('qnCancel').onclick = function () { tState.editId = ''; window.qzShowT('mine'); };
+  }
+  function pick() {
+    var box = $('qnPick');
+    if (!box) return;
+    if (!tState.bank.length) { box.innerHTML = '<p>No questions for this subject yet.</p>'; $('qnCnt').textContent = '0 selected'; return; }
+    box.innerHTML = tState.bank.map(function (q, i) {
+      return '<label class="qz-pick"><input type="checkbox" data-q="' + esc(q.qid) + '"' + (tState.sel[q.qid] ? ' checked' : '') + '><span>' + (i + 1) + '. ' + (q.img ? '&#128444; ' : '') + esc(q.text) + ' <span class="qz-meta">' + esc(q.chapter) + ' ' + esc(q.difficulty) + '</span></span></label>';
+    }).join('');
+    box.querySelectorAll('input').forEach(function (c) { c.onchange = function () { if (c.checked) tState.sel[c.getAttribute('data-q')] = 1; else delete tState.sel[c.getAttribute('data-q')]; cnt(); }; });
+    cnt();
+  }
+  function cnt() { var el = $('qnCnt'); if (el) el.textContent = Object.keys(tState.sel).length + ' selected'; }
+  function saveQuiz(btn) {
+    var d = { quizId: tState.editId, title: $('qnTitle').value, subjectId: $('qnSub').value, mode: $('qnMode').value, minutes: $('qnMin').value, passPct: $('qnPass').value,
+      opens: $('qnOpen').value, closes: $('qnClose').value, session: $('qnSes').value, maxAttempts: $('qnAtt').value, shuffle: $('qnShuf').checked, instructions: $('qnIns').value,
+      qids: Object.keys(tState.sel) };
+    call('quizSave', d, btn).then(function () { tState.editId = ''; alert('Draft saved. Open "My quizzes" and press Publish when ready.'); teacherHome('mine'); }, fail);
+  }
+  // ---- my quizzes ----
+  function mineTab() {
+    var b = $('qzBody');
+    if (!tState.quizzes.length) { b.innerHTML = '<p>No quiz yet. Add questions in the Question bank, then make a New quiz.</p>'; return; }
+    b.innerHTML = tState.quizzes.map(function (q) {
+      var s = q.status === 'DRAFT' ? '<span class="qz-badge gr">Draft</span>' : q.state === 'OPEN' ? '<span class="qz-badge ok">Open</span>' : q.state === 'UPCOMING' ? '<span class="qz-badge gr">Upcoming</span>' : '<span class="qz-badge no">Closed</span>';
+      var rv = q.mode === 'REVIEWED' ? '<span class="qz-badge rev">Teacher-checked' + (q.status !== 'DRAFT' ? (q.answerStatus === 'PUBLISHED' ? ': answers published' : ': answers pending') : '') + '</span>' : '<span class="qz-badge">Practice</span>';
+      var act = '<button type="button" class="btn-sm" data-a="prev" data-id="' + esc(q.quizId) + '">Questions</button>';
+      if (q.status === 'DRAFT') act += '<button type="button" class="btn-submit" data-a="pub" data-id="' + esc(q.quizId) + '">Publish</button><button type="button" class="btn-sm" data-a="edit" data-id="' + esc(q.quizId) + '">Edit</button>';
+      else act += '<button type="button" class="btn-submit" data-a="res" data-id="' + esc(q.quizId) + '">Results (' + esc(q.submitted) + ')</button>';
+      if (q.status === 'PUBLISHED') act += '<button type="button" class="btn-sm" data-a="close" data-id="' + esc(q.quizId) + '">Close</button>';
+      if (q.status === 'DRAFT' || !q.submitted) act += '<button type="button" class="btn-sm" data-a="del" data-id="' + esc(q.quizId) + '">Delete</button>';
+      return '<div class="qz-card"><div class="qz-title">' + esc(q.title) + '</div>' + rv + s + '<div class="qz-meta">' + esc(q.subject) + ' &middot; ' + esc(q.deptName) + ' Sem ' + esc(q.semester) + (q.session ? ' &middot; ' + esc(q.session) : '') + ' &middot; ' + esc(q.qCount) + ' questions &middot; ' + (q.minutes ? esc(q.minutes) + ' min' : 'no time limit') + '</div><div>' + act + '</div></div>';
+    }).join('');
+    b.querySelectorAll('[data-a]').forEach(function (x) { x.onclick = function () { qAction(x.getAttribute('data-a'), x.getAttribute('data-id'), x); }; });
+  }
+  function qAction(a, id, btn) {
+    if (a === 'pub') {
+      ppiConfirm('Publish this quiz? Students of this class will see it. Questions cannot be changed after publishing.', { okLabel: 'Publish' }).then(function (ok) { if (ok) call('quizPublish', { quizId: id }, btn).then(function () { teacherHome('mine'); }, fail); });
+    } else if (a === 'close') {
+      ppiConfirm('Close this quiz? No new attempts will be accepted.', { okLabel: 'Close' }).then(function (ok) { if (ok) call('quizClose', { quizId: id }, btn).then(function () { teacherHome('mine'); }, fail); });
+    } else if (a === 'del') {
+      ppiConfirm('Delete this quiz?', { okLabel: 'Delete', danger: true }).then(function (ok) { if (ok) call('quizDelete', { quizId: id }, btn).then(function () { teacherHome('mine'); }, fail); });
+    } else if (a === 'prev') preview(id, btn);
+    else if (a === 'edit') edit(id, btn);
+    else if (a === 'res') results(id, btn);
+  }
+  function preview(id, btn) {
+    call('quizPaperPreview', { quizId: id }, btn).then(function (r) {
+      $('qzBody').innerHTML = '<button type="button" class="btn-sm" id="qzBk">&larr; Back</button><div class="qz-title" style="margin-top:8px">' + esc(r.quiz.title) + '</div>' + r.items.map(function (i) {
+        return '<div class="qz-q"><p>' + i.order + '. ' + esc(i.text) + '</p>' + (i.img ? imgTag({ quizId: id, itemId: i.id }) : '') + ['A', 'B', 'C', 'D'].filter(function (k) { return i.options[k]; }).map(function (k) {
+          return '<div class="qz-opt' + (k === i.answer ? ' right' : '') + '"><span><b>' + k + '.</b> ' + esc(i.options[k]) + '</span></div>';
+        }).join('') + '</div>';
+      }).join('');
+      $('qzBk').onclick = function () { teacherHome('mine'); };
+      fillImgs($('qzBody'));
+    }, fail);
+  }
+  function edit(id, btn) {
+    call('quizPaperPreview', { quizId: id }, btn).then(function (r) {
+      window.qzShowT('new');            // resets the form, so set the edit state afterwards
+      tState.editId = id; tState.sel = {};
+      r.items.forEach(function (i) { if (i.srcQid) tState.sel[i.srcQid] = 1; });
+      tState.subject = r.quiz.subjectId;
+      newTab(r.quiz);
+    }, fail);
+  }
+  function csvCell(v) { var s = String(v === null || v === undefined ? '' : v); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }
+  function results(id, btn) {
+    call('quizResults', { quizId: id }, btn).then(function (r) {
+      var q = r.quiz;
+      $('qzBody').innerHTML = '<button type="button" class="btn-sm" id="qzBk">&larr; Back</button><div class="qz-title" style="margin-top:8px">' + esc(q.title) + '</div>' +
+        '<div class="qz-meta">' + esc(r.rows.length) + ' submitted of ' + esc(r.enrolled) + ' students &middot; average ' + esc(r.avgPct) + '%' + (r.inProgress ? ' &middot; ' + esc(r.inProgress) + ' still writing' : '') + '</div>' +
+        (q.mode === 'REVIEWED' ? (q.answerStatus === 'PUBLISHED' ? '<div class="qz-note">&#9989; Answers published ' + esc(String(q.answerAt).replace('T', ' ')) + '.</div>' :
+          '<div class="qz-note">Students cannot see score or answers yet. Check the results, reset any wrong attempt, then publish. <b>Publishing closes the quiz</b> and sends a Telegram message to every student who submitted.</div><button type="button" class="btn-submit" id="qzPubAns">Publish answers</button>') : '') +
+        '<button type="button" class="btn-sm" id="qzCsv">Download CSV</button>' +
+        '<div class="admin-table-container"><table><tr><th>Roll</th><th>Name</th><th>Score</th><th>%</th><th></th><th></th></tr>' + r.rows.map(function (x) {
+          return '<tr><td>' + esc(x.roll) + '</td><td>' + esc(x.name) + '</td><td>' + esc(x.score) + '/' + esc(x.total) + '</td><td>' + esc(x.pct) + '</td><td>' + (x.late ? '<span class="qz-badge no">late</span>' : '') + '</td><td><button type="button" class="btn-sm" data-r="' + esc(x.attemptId) + '">Reset</button></td></tr>';
+        }).join('') + '</table></div>' +
+        '<div class="qz-title" style="margin-top:12px">Question analysis</div>' + r.items.map(function (i) {
+          return '<div style="margin:6px 0"><div class="qz-row"><span class="qz-meta">' + i.order + '. ' + esc(i.text) + '</span><b>' + esc(i.wrongPct) + '% wrong</b></div><div class="qz-bar"><i class="bad" style="width:' + Math.max(2, i.wrongPct) + '%"></i></div></div>';
+        }).join('') +
+        '<div class="qz-title" style="margin-top:12px">Not attempted (' + r.notAttempted.length + ')</div><div class="qz-meta">' + (r.notAttempted.map(function (s) { return esc(s.roll + ' ' + s.name); }).join(', ') || 'Everyone has started.') + '</div>';
+      $('qzBk').onclick = function () { teacherHome('mine'); };
+      $('qzCsv').onclick = function () {
+        var rows = [['Roll', 'Name', 'Score', 'Total', 'Percent', 'Late', 'Submitted']].concat(r.rows.map(function (x) { return [x.roll, x.name, x.score, x.total, x.pct, x.late ? 'yes' : '', x.submittedAt]; }));
+        var blob = new Blob(['\ufeff' + rows.map(function (a) { return a.map(csvCell).join(','); }).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'quiz-' + q.quizId + '.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      };
+      if ($('qzPubAns')) $('qzPubAns').onclick = function () {
+        var me2 = this;
+        ppiConfirm('Publish answers now? The quiz will close and every student who submitted gets their score and the answers.', { okLabel: 'Publish answers' }).then(function (ok) {
+          if (ok) call('quizPublishAnswers', { quizId: id }, me2).then(function (x) { alert('Published. Telegram sent to ' + x.notified + ' of ' + x.students + ' students.' + (x.notNotified ? ' ' + x.notNotified + ' not notified (limit); they can still see it in the portal.' : '')); results(id); }, fail);
+        });
+      };
+      $('qzBody').querySelectorAll('[data-r]').forEach(function (x) {
+        x.onclick = function () {
+          ppiPrompt('Reason for resetting this attempt (the student can take the quiz again):', '', { okLabel: 'Reset' }).then(function (why) {
+            if (why === null) return;
+            call('quizAttemptReset', { attemptId: x.getAttribute('data-r'), reason: why }, x).then(function () { results(id); }, fail);
+          });
+        };
+      });
     }, fail);
   }
 })();
